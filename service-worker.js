@@ -9,8 +9,14 @@ const APP_SHELL = [
 // Install
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(APP_SHELL);
+    caches.open(CACHE_NAME).then(async cache => {
+      for (const asset of APP_SHELL) {
+        try {
+          await cache.add(asset);
+        } catch (err) {
+          console.warn("Skipped caching asset:", asset, err);
+        }
+      }
     })
   );
 
@@ -35,14 +41,14 @@ self.addEventListener("activate", event => {
 // Fetch
 self.addEventListener("fetch", event => {
   const request = event.request;
-
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
 
-  // Do not cache Blogger feeds
+  // Do not cache Blogger feeds or external Blogger/GA requests
   if (
-    url.hostname === "sudanmedic.blogspot.com" &&
+    url.hostname === "www.blogger.com" ||
+    url.hostname.endsWith("blogspot.com") ||
     url.pathname.includes("/feeds/")
   ) {
     return;
@@ -58,17 +64,14 @@ self.addEventListener("fetch", event => {
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
-
             caches.open(CACHE_NAME).then(cache => {
               cache.put("./index.html", copy);
             });
           }
-
           return response;
         })
         .catch(() => caches.match("./index.html"))
     );
-
     return;
   }
 
@@ -80,12 +83,10 @@ self.addEventListener("fetch", event => {
       return fetch(request).then(response => {
         if (response.ok) {
           const copy = response.clone();
-
           caches.open(CACHE_NAME).then(cache => {
             cache.put(request, copy);
           });
         }
-
         return response;
       });
     })
