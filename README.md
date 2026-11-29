@@ -1,33 +1,33 @@
-# Sudan Med Hub | منصة التعليم الطبي السودانية
+# Sudan Med Hub | Free Medical Education Platform
 
-منصة تعليمية طبية مجانية موجهة لطلاب الطب والمهنيين الصحيين في السودان. توفر بنك أسئلة تفاعلي (MCQs) وأدلة سريرية شاملة تغطي التخصصات الطبية الأساسية.
+A free medical education platform designed for Sudanese medical students and healthcare professionals. It provides interactive MCQs and comprehensive clinical guides covering core medical specialties.
 
-## 🔗 الموقع الرئيسي (المحتوى الكامل)
+## 🔗 Main Website (Full Content)
 
-جميع المقالات والأسئلة متاحة على المنصة الرئيسية:
+All articles and question banks are available on the main platform:
 👉 **[sudanmedicblogspot.com](https://sudanmedicblogspot.com)**
 
-## 📚 التخصصات المتاحة
+## 📚 Available Specialties
 
-- طب الأطفال (Pediatrics) — اليرقان الوليدي، التشنجات، التطعيمات
-- الجراحة (Surgery) — التهاب الزائدة الدودية، قرحة المعدة
-- الطب الباطني (Internal Medicine) — السكتة الدماغية، ارتفاع ضغط الدم، السكري، الربو
-- الأمراض المعدية (Infectious Diseases) — الملاريا، التيفوئيد، الكوليرا، حمى الوادي المتصدع
-- أمراض الدم (Hematology) — فقر الدم، الثلاسيميا، فقر الدم المنجلي
-- الطب النفسي (Psychiatry) — الاكتئاب، الفصام، الذهان
-- الطب الشرعي (Forensic Medicine) — تحديد وقت الوفاة، السموم، الإصابات
+- **Pediatrics** — Neonatal jaundice, seizures, immunization
+- **Surgery** — Appendicitis, peptic ulcer, wound types
+- **Internal Medicine** — Stroke, hypertension, diabetes, asthma, SLE, rheumatoid arthritis
+- **Infectious Diseases** — Malaria, typhoid, cholera, Rift Valley fever
+- **Hematology** — Anemia, thalassemia, sickle cell disease
+- **Psychiatry** — Depression, schizophrenia, psychosis, Alzheimer's
+- **Forensic Medicine** — Time of death estimation, toxicology, firearm injuries
 
-## 🎯 لماذا Sudan Med Hub؟
+## 🎯 Why Sudan Med Hub?
 
-- ✅ محتوى طبي مجاني بالكامل
-- ✅ أسئلة تفاعلية مع شرح مفصّل
-- ✅ محتوى يراعي السياق الصحي السوداني
-- ✅ موجه لطلاب الطب والمهنيين الصحيين
+- ✅ Completely free medical content
+- ✅ Interactive MCQs with detailed explanations
+- ✅ Content tailored to the Sudanese healthcare context
+- ✅ Designed for medical students and healthcare professionals
 
-## ⚕️ إخلاء مسؤولية
+## ⚕️ Disclaimer
 
-هذا المحتوى لأغراض تعليمية فقط، ولا يُغني عن الاستشارة الطبية المتخصصة.
+This content is for educational purposes only and does not replace professional medical consultation.
 
 ---
 
-**استكشف المحتوى الكامل:** [sudanmedicblogspot.com](https://sudanmedicblogspot.com)
+**Explore the full content:** [sudanmedicblogspot.com](https://sudanmedicblogspot.com)
