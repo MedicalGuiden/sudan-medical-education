@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f9fc">
-<meta name="description" content="Sudan Med Hub - Medical learning, clinical knowledge and interactive medical MCQs.">
-<title>Sudan Med Hub</title>
+<meta name="description" content="Sudan Med Hub - Free medical education platform for Sudanese medical students and healthcare professionals. MCQs, clinical guides, and high-yield medical resources.">
+<title>Sudan Med Hub | Medical Learning & MCQs</title>
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQJ16K7E2K"></script>
@@ -13,83 +13,98 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-PQJ16K7E2K', {
-  send_page_view: true
-});
+gtag('config', 'G-PQJ16K7E2K', { send_page_view: true });
 </script>
 
 <style>
 :root{
-  --green:#58cc02;--green-dark:#46a302;--blue:#1cb0f6;--blue-dark:#0d94d4;
-  --red:#ff4b4b;--yellow:#ffc800;--ink:#263238;
-  --muted:#77838f;--bg:#f7f9fc;--card:#fff;
-  --line:#e5eaf0;--shadow:0 3px 0 #e3e8ee;
+  --green:#58cc02;
+  --green-dark:#46a302;
+  --blue:#1cb0f6;
+  --blue-dark:#0d94d4;
+  --red:#ff4b4b;
+  --yellow:#ffc800;
+  --ink:#263238;
+  --muted:#77838f;
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --line:#e5eaf0;
+  --shadow:0 3px 0 #e3e8ee;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Arial,sans-serif}
 button{font:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.65}
-.app{max-width:880px;margin:auto;min-height:100vh;padding:18px 15px 100px}
+.app{max-width:880px;margin:auto;min-height:100vh;padding:18px 15px 90px}
+
+/* Header */
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:45px;height:45px;border-radius:14px;background:#e9f9dc;display:grid;place-items:center;font-size:25px}
-.brand h1{font-size:20px;margin:0 0 4px;font-weight:900}
+.logo{width:46px;height:46px;border-radius:14px;background:#e9f9dc;display:grid;place-items:center;font-size:25px}
+.brand h1{font-size:20px;margin:0 0 3px;font-weight:900}
 .brand p{font-size:12px;color:var(--muted);margin:0}
 .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sound-btn,.blog-link{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 12px;font-weight:bold;color:var(--ink);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.sound-btn,.blog-link{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 13px;font-weight:800;color:var(--ink);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .blog-link{border-color:#bfe6ff;background:#f0f9ff;color:#1479ad}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 18px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
 .stat{background:white;border:1px solid var(--line);border-radius:15px;padding:13px 8px;text-align:center}
 .stat strong{display:block;font-size:20px;margin-bottom:4px}
-.stat span{font-size:11px;color:var(--muted)}
+.stat span{font-size:11px;color:var(--muted);font-weight:700}
+
+/* Navigation Tabs */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
 .tab{border:1px solid var(--line);background:white;border-radius:13px;padding:12px 6px;font-weight:800;color:#687582;box-shadow:var(--shadow);font-size:13px}
 .tab.active{background:#eaf8df;border-color:#b9e69a;color:#398b00;box-shadow:0 3px 0 #b9e69a}
 .panel{display:none}.panel.active{display:block}
-.section-title{font-size:22px;font-weight:900;margin:12px 0 6px}
-.section-sub{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+.section-title{font-size:22px;font-weight:900;margin:10px 0 6px}
+.section-sub{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.6}
+
+/* Chips */
 .category-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.chip{border:1px solid var(--line);background:white;color:#52616e;padding:9px 13px;border-radius:30px;font-size:13px;font-weight:800}
+.chip{border:1px solid var(--line);background:white;color:#52616e;padding:9px 14px;border-radius:30px;font-size:13px;font-weight:800}
 .chip.active{background:#e9f9dc;border-color:#9bdb6c;color:#398b00}
 
-/* Category grouped sections for Reading & Non-MCQ Topics */
+/* Grouped Categories */
 .category-group{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;box-shadow:var(--shadow)}
 .category-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .category-title{font-size:17px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px}
 .category-count{font-size:12px;font-weight:800;background:#f0f4f8;color:#52616e;padding:5px 10px;border-radius:20px}
 
+/* Cards */
 .article-card,.lesson-card,.quiz-card,.progress-card,.reader-card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
 .category-group .article-card,.category-group .lesson-card{box-shadow:none;background:#fafbfd;margin:10px 0}
-.article-card{cursor:pointer;transition:.15s}.article-card:active{transform:translateY(2px)}
 .article-title{font-size:16px;font-weight:900;line-height:1.45;margin-bottom:6px}
 .article-meta{font-size:11px;color:var(--muted);margin:6px 0}
 .article-desc{font-size:13px;color:#63717d;line-height:1.6}
-.tag{display:inline-block;background:#eef6ff;color:#2879ae;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;margin:4px 4px 2px 0}
+.card-footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;background:#eef6ff;color:#2879ae;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;margin:2px 4px 2px 0}
 
+/* Buttons */
 .primary{background:var(--green);color:white;border:0;border-radius:13px;padding:13px 18px;font-weight:900;box-shadow:0 4px 0 var(--green-dark);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .primary:active{transform:translateY(3px);box-shadow:none}
-.blue-btn{background:var(--blue);color:white;border:0;border-radius:13px;padding:12px 16px;font-weight:900;box-shadow:0 4px 0 var(--blue-dark);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.blue-btn{background:var(--blue);color:white;border:0;border-radius:13px;padding:11px 15px;font-weight:900;box-shadow:0 4px 0 var(--blue-dark);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
 .blue-btn:active{transform:translateY(3px);box-shadow:none}
 .secondary{background:white;color:#65727e;border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .secondary.active-toggle{border-color:#9bdb6c;background:#eaf8df;color:#398b00}
 .full{width:100%}
 
+/* Lesson Row */
 .lesson-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lesson-info{flex:1}.lesson-info h3{font-size:15px;line-height:1.45;margin:0 0 6px}
+.lesson-info{flex:1}
+.lesson-info h3{font-size:15px;line-height:1.45;margin:0 0 6px}
 .lesson-info p{font-size:12px;color:var(--muted);margin:0}
 .lesson-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#eaf8df;font-size:23px;flex:0 0 45px}
 
-/* In-app reader */
+/* In-app Reader (Fixed Non-MCQ View) */
 .reader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .reader-title{font-size:22px;font-weight:900;line-height:1.4;margin:8px 0}
 .reader-body{font-size:15px;line-height:1.8;color:#2e3b42;margin-top:16px;overflow-wrap:break-word}
 .reader-body img{max-width:100%;height:auto;border-radius:12px;margin:12px 0}
-.reader-body pre,.reader-body code{background:#f2f5f8;border-radius:8px;padding:2px 6px;font-size:13px}
 .reader-footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 
-.empty{background:white;border:1px dashed #ccd5de;border-radius:15px;padding:25px;text-align:center;color:var(--muted);line-height:1.7}
-.loading{text-align:center;padding:30px;color:var(--muted)}
-.error{color:#c53b3b;background:#fff0f0;padding:13px;border-radius:12px;font-size:13px}
+/* Quiz UI */
 .quiz-top{display:flex;align-items:center;gap:10px;margin:12px 0 18px}
 .progress-track{height:12px;background:#e5eaf0;border-radius:20px;flex:1;overflow:hidden}
 .progress-fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:.3s}
@@ -99,14 +114,17 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .mini-streak{font-size:12px;font-weight:800;color:#d97706;background:#fffbeb;border:1px solid #fde68a;padding:5px 10px;border-radius:8px}
 .question{font-size:20px;font-weight:900;line-height:1.55;margin:5px 0 20px}
 .option{display:flex;align-items:center;gap:12px;width:100%;background:white;border:2px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;text-align:left;color:var(--ink);font-size:14px;font-weight:700;line-height:1.5;transition:.15s}
+.option:hover:not(:disabled){border-color:#cfd8e3;background:#fbfcfe}
 .option-letter{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#f0f3f6;display:grid;place-items:center;font-weight:900}
 .option.correct{border-color:var(--green);background:#efffe6;color:#347c00}
 .option.correct .option-letter{background:var(--green);color:white}
 .option.wrong{border-color:var(--red);background:#fff0f0;color:#c52d2d}
 .option.wrong .option-letter{background:var(--red);color:white}
 .option:disabled{opacity:1}
+
 .feedback{display:none;border-radius:15px;padding:16px;margin:18px 0;animation:pop .2s ease}
-.feedback.show{display:block}.feedback.good{background:#edffdf;border:1px solid #b7e99a}
+.feedback.show{display:block}
+.feedback.good{background:#edffdf;border:1px solid #b7e99a}
 .feedback.bad{background:#fff0f0;border:1px solid #ffcaca}
 .feedback h3{margin:0 0 8px;font-size:19px}
 .feedback p{font-size:13px;line-height:1.7;margin:8px 0}
@@ -115,16 +133,22 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .next-wrap{margin:18px 0}
 .quiz-actions{display:flex;gap:9px;justify-content:space-between;margin:12px 0;flex-wrap:wrap}
 .quiz-actions button{flex:1;min-width:110px}
-.result{text-align:center;padding:25px 15px}
-.result-emoji{font-size:65px;margin:10px}
-.result h2{font-size:25px;margin:10px}
+
+/* Results & Progress */
+.result{text-align:center;padding:20px 12px}
+.result-emoji{font-size:64px;margin:8px}
+.result h2{font-size:24px;margin:8px}
 .result p{color:var(--muted);line-height:1.6}
 .result-score{background:#f2f8ed;border-radius:15px;padding:15px;margin:18px 0;font-weight:800}
 .progress-card h3{margin:0 0 15px}
 .progress-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .progress-row:last-child{border:0}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin:16px 0}
+.empty{background:white;border:1px dashed #ccd5de;border-radius:15px;padding:25px;text-align:center;color:var(--muted);line-height:1.7}
+.loading{text-align:center;padding:30px;color:var(--muted)}
+.error{color:#c53b3b;background:#fff0f0;padding:13px;border-radius:12px;font-size:13px}
 footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
+
 @keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:scale(1);opacity:1}}
 @media(max-width:600px){
   .tabs{grid-template-columns:repeat(2,1fr)}
@@ -151,7 +175,7 @@ footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
     </div>
   </div>
   <div class="header-actions">
-    <a class="blog-link" href="https://sudanmedic.blogspot.com" target="_blank" rel="noopener" onclick="trackEvent('main_blog_clicked',{source:'header'})">🌐 Blogger</a>
+    <a class="blog-link" href="https://sudanmedic.blogspot.com" target="_blank" rel="noopener" onclick="trackEvent('main_blog_clicked',{source:'header'})">🌐 Main Blog</a>
     <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 Sound ON</button>
   </div>
 </header>
@@ -164,15 +188,15 @@ footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
 
 <nav class="tabs">
   <button class="tab active" data-tab="learn" onclick="showTab('learn')">🎮 MCQs</button>
-  <button class="tab" data-tab="topics" onclick="showTab('topics')">🧩 Topics Hub</button>
+  <button class="tab" data-tab="topics" onclick="showTab('topics')">🧩 Clinical Topics</button>
   <button class="tab" data-tab="read" onclick="showTab('read')">📖 Reading</button>
   <button class="tab" data-tab="progress" onclick="showTab('progress')">🏆 Progress</button>
 </nav>
 
-<!-- 1. MCQs TAB -->
+<!-- TAB 1: MCQs (Duolingo Interactive Engine) -->
 <section class="panel active" id="learn">
   <div class="section-title">Interactive MCQs 🚀</div>
-  <p class="section-sub">Choose a subject or lesson, shuffle questions if you like, and earn XP.</p>
+  <p class="section-sub">Select a medical subject or quiz set, practice one question at a time, and earn XP.</p>
   <div id="mcqCategories" class="category-list"></div>
   <div id="mcqList"><div class="loading">Loading your MCQs... ⏳</div></div>
 
@@ -186,46 +210,31 @@ footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
       <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
       <div class="quiz-count" id="quizCount">1/10</div>
     </div>
-    <div class="quiz-card" id="quizCardBox">
-      <div class="quiz-meta-bar">
-        <div class="topic-label" id="questionTopic">Topic</div>
-        <div class="mini-streak" id="sessionStreak">⚡ Session: 0</div>
-      </div>
-      <div class="question" id="questionText"></div>
-      <div id="optionsArea"></div>
-      <div class="feedback" id="feedback">
-        <h3 id="feedbackTitle"></h3>
-        <p id="feedbackText"></p>
-        <div class="pearl" id="pearlText"></div>
-      </div>
-      <div class="next-wrap" id="nextWrap" style="display:none">
-        <button class="primary full" id="nextButton" onclick="nextQuestion()">Continue ➜</button>
-      </div>
-    </div>
+    <div class="quiz-card" id="quizCardBox"></div>
   </div>
 </section>
 
-<!-- 2. FIXED NON-MCQ TOPICS TAB (Duolingo-style inside app, no redirect) -->
+<!-- TAB 2: CLINICAL TOPICS (Fixed inside Duolingo-style UI, NO redirect) -->
 <section class="panel" id="topics">
-  <div class="section-title">Clinical Sections & Articles 🧩</div>
-  <p class="section-sub">Every non-MCQ section and article stays right here inside Sudan Med Hub in a steady learning layout.</p>
+  <div class="section-title">Clinical Topics Hub 🧩</div>
+  <p class="section-sub">All non-MCQ medical sections and guides remain fixed right here inside the app.</p>
   <div id="nonMcqCategories" class="category-list"></div>
-  <div id="nonMcqGroups"><div class="loading">Loading sections... ⏳</div></div>
+  <div id="nonMcqGroups"><div class="loading">Loading clinical sections... ⏳</div></div>
   <div id="fixedArticleView" style="display:none"></div>
 </section>
 
-<!-- 3. READING TAB (Each blog category with its articles; Read More opens Blogger) -->
+<!-- TAB 3: READING (Each Blogger category side-by-side with its posts; Read More opens Blogger) -->
 <section class="panel" id="read">
-  <div class="section-title">Reading by Category 📖</div>
-  <p class="section-sub">Browse each Blogger category with its articles side-by-side, and use <strong>Read more</strong> to open the full post on Blogger.</p>
+  <div class="section-title">Reading Library by Category 📖</div>
+  <p class="section-sub">Each blog category is listed with its articles below. Click <strong>Read more</strong> to view the full post on Blogger.</p>
   <div id="readCategories" class="category-list"></div>
   <div id="readingGroups"><div class="loading">Loading reading categories... ⏳</div></div>
 </section>
 
-<!-- 4. PROGRESS TAB -->
+<!-- TAB 4: PROGRESS -->
 <section class="panel" id="progress">
-  <div class="section-title">Your achievements 🏆</div>
-  <p class="section-sub">Every question brings you one step forward.</p>
+  <div class="section-title">Your Achievements 🏆</div>
+  <p class="section-sub">Every question brings you one step closer to clinical mastery.</p>
   <div class="progress-card">
     <h3>📊 Learning progress</h3>
     <div class="progress-row"><span>Total XP</span><strong id="xpValue">0</strong></div>
@@ -242,44 +251,48 @@ footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
     </div>
     <p class="notice" id="levelHint"></p>
   </div>
-  <p class="notice">Your progress is saved on this device. Clearing browser data may remove locally saved progress.</p>
+  <p class="notice">Your progress is saved locally on this device.</p>
 </section>
 
 <footer>Sudan Med Hub · Learn medicine one question at a time ❤️</footer>
 </div>
 
 <script>
-const BLOG_ID = "8386237347151322294";
-const BLOG_URL = "https://sudanmedic.blogspot.com";
-const FEED_URL = `https://www.blogger.com/feeds/${BLOG_ID}/posts/default`;
+const CONFIG = {
+  BLOG_ID: "8386237347151322294",
+  BLOG_URL: "https://sudanmedic.blogspot.com",
+  STORAGE_KEY: "smh_learning_progress_v4",
+  CATEGORY_ORDER: [
+    "Medicine", "Surgery", "Pediatrics", "Psychiatry",
+    "Community", "Research", "general knowledge"
+  ]
+};
 
-const CATEGORY_ORDER = [
-  "Medicine","Surgery","Pediatrics","Psychiatry",
-  "Community","Research","general knowledge"
-];
+const FEED_URL = `https://www.blogger.com/feeds/${CONFIG.BLOG_ID}/posts/default`;
 
-const STORAGE_KEY = "smh_learning_progress_v3";
+const state = {
+  allPosts: [],
+  nonMcqPosts: [],
+  mcqPosts: [],
+  selectedReadCategory: "All",
+  selectedNonMcqCategory: "All",
+  selectedMcqCategory: "All",
+  activeLessonPost: null,
+  currentQuestions: [],
+  currentQuestionIndex: 0,
+  currentCorrect: 0,
+  sessionStreak: 0,
+  currentAnswered: false,
+  currentLessonTitle: "",
+  shuffleEnabled: false,
+  soundEnabled: true,
+  audioContext: null,
+  progress: loadProgress()
+};
 
-let allPosts = [];
-let nonMcqPosts = [];
-let mcqPosts = [];
-let selectedReadCategory = "All";
-let selectedNonMcqCategory = "All";
-let selectedMcqCategory = "All";
-
-let activeLessonPost = null;
-let currentQuestions = [];
-let currentQuestionIndex = 0;
-let currentCorrect = 0;
-let sessionStreak = 0;
-let currentAnswered = false;
-let currentLessonTitle = "";
-let shuffleEnabled = false;
-let soundEnabled = true;
-let audioContext = null;
-let progress = loadProgress();
-
-/* Google Analytics */
+/* ==========================================
+   ANALYTICS & STORAGE
+========================================== */
 function trackEvent(eventName, parameters = {}) {
   if (typeof window.gtag !== "function") return;
   window.gtag("event", eventName, {
@@ -288,424 +301,392 @@ function trackEvent(eventName, parameters = {}) {
   });
 }
 
-/* Progress storage (starts cleanly at 0) */
-function loadProgress(){
-  try{
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if(saved){
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
+    if (saved) {
       const parsed = JSON.parse(saved);
       return {
-        xp:Number(parsed.xp)||0,
-        completed:Number(parsed.completed)||0,
-        correct:Number(parsed.correct)||0,
-        streak:Number(parsed.streak)||0,
-        bestStreak:Number(parsed.bestStreak)||0
+        xp: Number(parsed.xp) || 0,
+        completed: Number(parsed.completed) || 0,
+        correct: Number(parsed.correct) || 0,
+        streak: Number(parsed.streak) || 0,
+        bestStreak: Number(parsed.bestStreak) || 0
       };
     }
-  }catch(e){}
-  return {xp:0,completed:0,correct:0,streak:0,bestStreak:0};
+  } catch (e) {}
+  return { xp: 0, completed: 0, correct: 0, streak: 0, bestStreak: 0 };
 }
 
-function saveProgress(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));}
-  catch(e){}
+function saveProgress() {
+  try {
+    localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.progress));
+  } catch (e) {}
   updateStats();
 }
 
-function updateStats(){
-  document.getElementById("xpStat").textContent=progress.xp;
-  document.getElementById("streakStat").textContent=progress.streak;
-  document.getElementById("doneStat").textContent=progress.completed;
+function updateStats() {
+  const p = state.progress;
+  document.getElementById("xpStat").textContent = p.xp;
+  document.getElementById("streakStat").textContent = p.streak;
+  document.getElementById("doneStat").textContent = p.completed;
 
-  document.getElementById("xpValue").textContent=progress.xp;
-  document.getElementById("doneValue").textContent=progress.completed;
-  document.getElementById("correctValue").textContent=progress.correct;
+  document.getElementById("xpValue").textContent = p.xp;
+  document.getElementById("doneValue").textContent = p.completed;
+  document.getElementById("correctValue").textContent = p.correct;
 
-  const accuracy=progress.completed
-    ?Math.round(progress.correct/progress.completed*100):0;
+  const accuracy = p.completed ? Math.round((p.correct / p.completed) * 100) : 0;
+  document.getElementById("accuracyValue").textContent = accuracy + "%";
+  document.getElementById("streakValue").textContent = p.streak + " 🔥";
 
-  document.getElementById("accuracyValue").textContent=accuracy+"%";
-  document.getElementById("streakValue").textContent=progress.streak+" 🔥";
-
-  const level=Math.floor(progress.xp/500)+1;
-  const currentLevelXP=progress.xp%500;
-
-  document.getElementById("levelText").textContent=
-    levelName(level)+" · Level "+level;
-
-  document.getElementById("levelProgress").style.width=
-    (currentLevelXP/500*100)+"%";
-
-  document.getElementById("levelHint").textContent=
-    `${500-currentLevelXP} XP until your next level. Keep going!`;
+  const level = Math.floor(p.xp / 500) + 1;
+  const currentLevelXP = p.xp % 500;
+  document.getElementById("levelText").textContent = `${levelName(level)} · Level ${level}`;
+  document.getElementById("levelProgress").style.width = `${(currentLevelXP / 500) * 100}\%`; document.getElementById("levelHint").textContent = `${500 - currentLevelXP} XP until your next level.`;
 }
 
-function levelName(level){
-  if(level>=10)return "Clinical Expert";
-  if(level>=7)return "Medical Master";
-  if(level>=5)return "Advanced Learner";
-  if(level>=3)return "Rising Clinician";
+function levelName(level) {
+  if (level >= 10) return "Clinical Expert";
+  if (level >= 7) return "Medical Master";
+  if (level >= 5) return "Advanced Learner";
+  if (level >= 3) return "Rising Clinician";
   return "Medical Learner";
 }
 
-/* Tabs */
-function showTab(tab){
-  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+/* ==========================================
+   NAVIGATION
+========================================== */
+function showTab(tab) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
   document.getElementById(tab).classList.add("active");
   document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
 
-  if(tab==="topics"){
-    closeFixedArticle();
-  }
-
+  if (tab === "topics") closeFixedArticle();
+  if (tab === "progress") updateStats();
   trackEvent("app_section_opened", { section_name: tab });
-  if(tab==="progress")updateStats();
 }
 
-/* Sound effects */
-function getAudio(){
-  try{
-    if(!audioContext){
-      const AudioCtx=window.AudioContext||window.webkitAudioContext;
-      if(!AudioCtx)return null;
-      audioContext=new AudioCtx();
+/* ==========================================
+   AUDIO FEEDBACK
+========================================== */
+function getAudio() {
+  try {
+    if (!state.audioContext) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      state.audioContext = new AudioCtx();
     }
-    if(audioContext.state==="suspended")audioContext.resume();
-    return audioContext;
-  }catch(e){return null;}
+    if (state.audioContext.state === "suspended") state.audioContext.resume();
+    return state.audioContext;
+  } catch (e) {
+    return null;
+  }
 }
 
-function playTone(frequency,duration,type="sine",volume=0.08,delay=0){
-  if(!soundEnabled)return;
-  const ctx=getAudio();
-  if(!ctx)return;
-  const oscillator=ctx.createOscillator();
-  const gain=ctx.createGain();
-  oscillator.type=type;
-  oscillator.frequency.setValueAtTime(frequency,ctx.currentTime+delay);
-  gain.gain.setValueAtTime(volume,ctx.currentTime+delay);
-  gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+delay+duration);
-  oscillator.connect(gain);
+function playTone(frequency, duration, type = "sine", volume = 0.08, delay = 0) {
+  if (!state.soundEnabled) return;
+  const ctx = getAudio();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(frequency, ctx.currentTime + delay);
+  gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+  osc.connect(gain);
   gain.connect(ctx.destination);
-  oscillator.start(ctx.currentTime+delay);
-  oscillator.stop(ctx.currentTime+delay+duration);
+  osc.start(ctx.currentTime + delay);
+  osc.stop(ctx.currentTime + delay + duration);
 }
 
-function playCorrectSound(){
-  playTone(523,0.16,"sine",0.08,0);
-  playTone(659,0.16,"sine",0.08,0.13);
-  playTone(784,0.28,"sine",0.09,0.26);
+function playCorrectSound() {
+  playTone(523, 0.16, "sine", 0.08, 0);
+  playTone(659, 0.16, "sine", 0.08, 0.13);
+  playTone(784, 0.28, "sine", 0.09, 0.26);
 }
 
-function playWrongSound(){
-  playTone(240,0.18,"triangle",0.07,0);
-  playTone(180,0.24,"triangle",0.06,0.15);
+function playWrongSound() {
+  playTone(240, 0.18, "triangle", 0.07, 0);
+  playTone(180, 0.24, "triangle", 0.06, 0.15);
 }
 
-function playCompleteSound(){
-  playTone(523,0.16,"sine",0.08,0);
-  playTone(659,0.16,"sine",0.08,0.15);
-  playTone(784,0.16,"sine",0.08,0.30);
-  playTone(1046,0.35,"sine",0.09,0.45);
+function playCompleteSound() {
+  playTone(523, 0.16, "sine", 0.08, 0);
+  playTone(659, 0.16, "sine", 0.08, 0.15);
+  playTone(784, 0.16, "sine", 0.08, 0.30);
+  playTone(1046, 0.35, "sine", 0.09, 0.45);
 }
 
-function toggleSound(){
-  soundEnabled=!soundEnabled;
-  const label=soundEnabled?"🔊 Sound ON":"🔇 Sound OFF";
-  document.getElementById("soundToggle").textContent=label;
-  const quizSound=document.getElementById("quizSound");
-  if(quizSound)quizSound.textContent=label;
-  if(soundEnabled)playTone(600,0.1);
+function toggleSound() {
+  state.soundEnabled = !state.soundEnabled;
+  const label = state.soundEnabled ? "🔊 Sound ON" : "🔇 Sound OFF";
+  document.getElementById("soundToggle").textContent = label;
+  const quizSound = document.getElementById("quizSound");
+  if (quizSound) quizSound.textContent = label;
+  if (state.soundEnabled) playTone(600, 0.1);
 }
 
-function vibrate(pattern){
-  try{if(navigator.vibrate)navigator.vibrate(pattern);}catch(e){}
+function vibrate(pattern) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
 }
 
-/* Blogger JSONP */
-function loadBloggerFeed(){
-  return new Promise((resolve,reject)=>{
-    const callback="smhCallback_"+Date.now()+"_"+Math.floor(Math.random()*10000);
-    const script=document.createElement("script");
-    const timeout=setTimeout(()=>{
+/* ==========================================
+   BLOGGER JSONP LOADER & SAFE URLS
+========================================== */
+function loadBloggerFeed() {
+  return new Promise((resolve, reject) => {
+    const callback = "smhCallback_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const script = document.createElement("script");
+    const timeout = setTimeout(() => {
       cleanup();
       reject(new Error("Blogger feed request timed out"));
-    },20000);
+    }, 20000);
 
-    function cleanup(){
+    function cleanup() {
       clearTimeout(timeout);
-      try{delete window[callback];}
-      catch(e){window[callback]=undefined;}
+      try { delete window[callback]; } catch (e) { window[callback] = undefined; }
       script.remove();
     }
 
-    window[callback]=data=>{
+    window[callback] = data => {
       cleanup();
       resolve(data);
     };
 
-    script.onerror=()=>{
+    script.onerror = () => {
       cleanup();
       reject(new Error("Could not connect to Blogger"));
     };
 
-    script.src=FEED_URL+"?alt=json-in-script&max-results=150&callback="+callback;
+    script.src = `${FEED_URL}?alt=json-in-script&max-results=150&callback=${callback}`;
     document.body.appendChild(script);
   });
 }
 
-function getEntryText(entry){
-  return entry?.content?.$t||entry?.summary?.$t||"";
+function getSafePostUrl(entry) {
+  const links = entry.link || [];
+  const alt = links.find(x => x.rel === "alternate" && x.href);
+  if (!alt || !alt.href) return CONFIG.BLOG_URL;
+  try {
+    const parsed = new URL(alt.href);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.href;
+    }
+  } catch (e) {}
+  return CONFIG.BLOG_URL;
 }
 
-function getLabels(entry){
-  return (entry.category||[]).map(c=>c.term).filter(Boolean);
+function stripHTML(html) {
+  const div = document.createElement("div");
+  div.innerHTML = html || "";
+  div.querySelectorAll("script,style,noscript").forEach(x => x.remove());
+  return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
 }
 
-function getPostUrl(entry){
-  const links=entry.link||[];
-  const link=links.find(x=>x.rel==="alternate");
-  return link?link.href:BLOG_URL;
-}
-
-function stripHTML(html){
-  const div=document.createElement("div");
-  div.innerHTML=html||"";
-  div.querySelectorAll("script,style,noscript").forEach(x=>x.remove());
-  return (div.textContent||div.innerText||"").replace(/\s+/g," ").trim();
-}
-
-function sanitizeArticleHTML(html){
-  const div=document.createElement("div");
-  div.innerHTML=html||"";
-  div.querySelectorAll("script,style,iframe,object,embed").forEach(el=>el.remove());
-  div.querySelectorAll("*").forEach(el=>{
-    [...el.attributes].forEach(attr=>{
-      if(attr.name.toLowerCase().startsWith("on")){
+function sanitizeArticleHTML(html) {
+  const div = document.createElement("div");
+  div.innerHTML = html || "";
+  div.querySelectorAll("script,style,iframe,object,embed").forEach(el => el.remove());
+  div.querySelectorAll("*").forEach(el => {
+    [...el.attributes].forEach(attr => {
+      if (attr.name.toLowerCase().startsWith("on")) {
         el.removeAttribute(attr.name);
       }
     });
-    if(el.tagName==="A"){
-      el.setAttribute("target","_blank");
-      el.setAttribute("rel","noopener");
+    if (el.tagName === "A") {
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener");
     }
   });
   return div.innerHTML;
 }
 
-function normalizePost(entry, index){
-  const content=getEntryText(entry);
-  const labels=getLabels(entry);
+function normalizePost(entry, index) {
+  const content = entry?.content?.$t || entry?.summary?.$t || "";
+  const labels = (entry.category || []).map(c => c.term).filter(Boolean);
   return {
     id: index,
-    title:entry.title?.$t||"Untitled article",
-    content:content,
-    labels:labels,
-    url:getPostUrl(entry),
-    date:entry.published?.$t||"",
-    excerpt:stripHTML(content).slice(0,190)
+    title: entry.title?.$t || "Untitled article",
+    content,
+    labels,
+    url: getSafePostUrl(entry),
+    date: entry.published?.$t || "",
+    excerpt: stripHTML(content).slice(0, 195)
   };
 }
 
-/* Question parser */
-function findQuestionsArray(source){
-  const match=/\b(?:const|let|var)\s+questions\s*=\s*/.exec(source);
-  if(!match)return null;
+/* ==========================================
+   MCQ EXTRACTOR
+========================================== */
+function findQuestionsArray(source) {
+  const match = /\b(?:const|let|var)\s+questions\s*=\s*/.exec(source);
+  if (!match) return null;
 
-  let start=match.index+match[0].length;
-  while(/\s/.test(source[start]||""))start++;
-  if(source[start]!=="[")return null;
+  let start = match.index + match[0].length;
+  while (/\s/.test(source[start] || "")) start++;
+  if (source[start] !== "[") return null;
 
-  let depth=0,quote=null,escaped=false;
-
-  for(let i=start;i<source.length;i++){
-    const ch=source[i];
-
-    if(quote){
-      if(escaped){escaped=false;continue;}
-      if(ch==="\\"){escaped=true;continue;}
-      if(ch===quote)quote=null;
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === "\\") { escaped = true; continue; }
+      if (ch === quote) quote = null;
       continue;
     }
-
-    if(ch==="'"||ch==='"'||ch==="`"){quote=ch;continue;}
-    if(ch==="[")depth++;
-    if(ch==="]"){
+    if (ch === "'" || ch === '"' || ch === "`") { quote = ch; continue; }
+    if (ch === "[") depth++;
+    if (ch === "]") {
       depth--;
-      if(depth===0)return source.slice(start,i+1);
+      if (depth === 0) return source.slice(start, i + 1);
     }
   }
   return null;
 }
 
-function parseJSValue(source){
-  let i=0;
-
-  function whitespace(){
-    while(i<source.length){
-      if(/\s/.test(source[i])){i++;continue;}
-      if(source[i]==="/"&&source[i+1]==="/"){
-        i+=2;
-        while(i<source.length&&source[i]!=="\n")i++;
+function parseJSValue(source) {
+  let i = 0;
+  function whitespace() {
+    while (i < source.length) {
+      if (/\s/.test(source[i])) { i++; continue; }
+      if (source[i] === "/" && source[i + 1] === "/") {
+        i += 2;
+        while (i < source.length && source[i] !== "\n") i++;
         continue;
       }
-      if(source[i]==="/"&&source[i+1]==="*"){
-        i+=2;
-        while(i<source.length&&!(source[i]==="*"&&source[i+1]==="/"))i++;
-        i+=2;
+      if (source[i] === "/" && source[i + 1] === "*") {
+        i += 2;
+        while (i < source.length && !(source[i] === "*" && source[i + 1] === "/")) i++;
+        i += 2;
         continue;
       }
       break;
     }
   }
-
-  function parseString(){
-    const quote=source[i++];
-    let result="";
-    while(i<source.length){
-      let ch=source[i++];
-      if(ch===quote)return result;
-
-      if(ch==="\\"){
-        if(i>=source.length)break;
-        const next=source[i++];
-        const map={"n":"\n","r":"\r","t":"\t","b":"\b","f":"\f","v":"\v","0":"\0"};
-
-        if(next==="u"){
-          const hex=source.slice(i,i+4);
-          if(/^[0-9a-fA-F]{4}$/.test(hex)){
-            result+=String.fromCharCode(parseInt(hex,16));
-            i+=4;
-          }else result+="u";
-        }else if(next==="x"){
-          const hex=source.slice(i,i+2);
-          if(/^[0-9a-fA-F]{2}$/.test(hex)){
-            result+=String.fromCharCode(parseInt(hex,16));
-            i+=2;
-          }else result+="x";
-        }else{
-          result+=Object.prototype.hasOwnProperty.call(map,next)?map[next]:next;
+  function parseString() {
+    const quote = source[i++];
+    let result = "";
+    while (i < source.length) {
+      let ch = source[i++];
+      if (ch === quote) return result;
+      if (ch === "\\") {
+        if (i >= source.length) break;
+        const next = source[i++];
+        const map = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f", v: "\v", "0": "\0" };
+        if (next === "u" && /^[0-9a-fA-F]{4}$/.test(source.slice(i, i + 4))) {
+          result += String.fromCharCode(parseInt(source.slice(i, i + 4), 16));
+          i += 4;
+        } else if (next === "x" && /^[0-9a-fA-F]{2}$/.test(source.slice(i, i + 2))) {
+          result += String.fromCharCode(parseInt(source.slice(i, i + 2), 16));
+          i += 2;
+        } else {
+          result += Object.prototype.hasOwnProperty.call(map, next) ? map[next] : next;
         }
-      }else result+=ch;
+      } else {
+        result += ch;
+      }
     }
     throw new Error("Unclosed string");
   }
-
-  function parseIdentifier(){
-    const start=i;
-    while(i<source.length&&/[A-Za-z0-9_$]/.test(source[i]))i++;
-    return source.slice(start,i);
+  function parseIdentifier() {
+    const start = i;
+    while (i < source.length && /[A-Za-z0-9_$]/.test(source[i])) i++;
+    return source.slice(start, i);
   }
-
-  function parseValue(){
+  function parseValue() {
     whitespace();
-    const ch=source[i];
-
-    if(ch==="'"||ch==='"')return parseString();
-
-    if(ch==="["){
+    const ch = source[i];
+    if (ch === "'" || ch === '"') return parseString();
+    if (ch === "[") {
       i++;
-      const arr=[];
+      const arr = [];
       whitespace();
-      while(i<source.length&&source[i]!=="]"){
+      while (i < source.length && source[i] !== "]") {
         arr.push(parseValue());
         whitespace();
-        if(source[i]===","){i++;whitespace();continue;}
-        if(source[i]!=="]")throw new Error("Invalid array");
+        if (source[i] === ",") { i++; whitespace(); continue; }
+        if (source[i] !== "]") throw new Error("Invalid array");
       }
       i++;
       return arr;
     }
-
-    if(ch==="{"){
+    if (ch === "{") {
       i++;
-      const obj={};
+      const obj = {};
       whitespace();
-      while(i<source.length&&source[i]!=="}"){
+      while (i < source.length && source[i] !== "}") {
         whitespace();
-        let key;
-        if(source[i]==="'"||source[i]==='"')key=parseString();
-        else key=parseIdentifier();
-
+        const key = (source[i] === "'" || source[i] === '"') ? parseString() : parseIdentifier();
         whitespace();
-        if(source[i]!==":")throw new Error("Invalid object key");
+        if (source[i] !== ":") throw new Error("Invalid object key");
         i++;
-        obj[key]=parseValue();
+        obj[key] = parseValue();
         whitespace();
-        if(source[i]===","){i++;whitespace();continue;}
-        if(source[i]!=="}")throw new Error("Invalid object");
+        if (source[i] === ",") { i++; whitespace(); continue; }
+        if (source[i] !== "}") throw new Error("Invalid object");
       }
       i++;
       return obj;
     }
-
-    if(source.slice(i,i+4)==="true"){i+=4;return true;}
-    if(source.slice(i,i+5)==="false"){i+=5;return false;}
-    if(source.slice(i,i+4)==="null"){i+=4;return null;}
-
-    const number=source.slice(i).match(/^-?\d+(?:\.\d+)?/);
-    if(number){i+=number[0].length;return Number(number[0]);}
-
-    throw new Error("Unsupported value at "+i);
+    if (source.slice(i, i + 4) === "true") { i += 4; return true; }
+    if (source.slice(i, i + 5) === "false") { i += 5; return false; }
+    if (source.slice(i, i + 4) === "null") { i += 4; return null; }
+    const number = source.slice(i).match(/^-?\d+(?:\.\d+)?/);
+    if (number) { i += number[0].length; return Number(number[0]); }
+    throw new Error("Unsupported value at " + i);
   }
-
-  const result=parseValue();
-  whitespace();
-  return result;
+  return parseValue();
 }
 
-function extractQuestions(post){
-  try{
-    const arraySource=findQuestionsArray(post.content);
-    if(!arraySource)return [];
-    const parsed=parseJSValue(arraySource);
-    if(!Array.isArray(parsed))return [];
+function extractQuestions(post) {
+  try {
+    const arraySource = findQuestionsArray(post.content);
+    if (!arraySource) return [];
+    const parsed = parseJSValue(arraySource);
+    if (!Array.isArray(parsed)) return [];
 
-    return parsed.map((q,index)=>{
-      const options=Array.isArray(q.o)?q.o:
-        Array.isArray(q.options)?q.options:[];
-
-      const answer=Number(q.a??q.answer??q.correctAnswer);
-
+    return parsed.map((q, index) => {
+      const options = Array.isArray(q.o) ? q.o : Array.isArray(q.options) ? q.options : [];
+      const answer = Number(q.a ?? q.answer ?? q.correctAnswer);
       return {
-        topic:String(q.topic||q.category||"General"),
-        q:String(q.q||q.question||""),
-        o:options.map(x=>String(x)),
-        a:answer,
-        e:String(q.e||q.explanation||""),
-        p:String(q.p||q.pearl||q.clinicalPearl||""),
-        index:index
+        topic: String(q.topic || q.category || "General"),
+        q: String(q.q || q.question || ""),
+        o: options.map(x => String(x)),
+        a: answer,
+        e: String(q.e || q.explanation || ""),
+        p: String(q.p || q.pearl || q.clinicalPearl || ""),
+        index
       };
-    }).filter(q=>
-      q.q&&q.o.length>=2&&
-      Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length
+    }).filter(q =>
+      q.q && q.o.length >= 2 && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length
     );
-  }catch(error){
-    console.warn("Could not parse questions from:",post.title,error);
+  } catch (e) {
     return [];
   }
 }
 
-/* Load Blogger posts */
-async function init(){
+/* ==========================================
+   INITIALIZATION
+========================================== */
+async function init() {
   updateStats();
   trackEvent("app_open");
 
-  try{
-    const data=await loadBloggerFeed();
-    const entries=data.feed?.entry||[];
+  try {
+    const data = await loadBloggerFeed();
+    const entries = data.feed?.entry || [];
+    state.allPosts = entries.map((entry, idx) => normalizePost(entry, idx));
 
-    allPosts=entries.map((entry, idx)=>normalizePost(entry, idx));
-
-    nonMcqPosts=allPosts.filter(post=>
-      !post.labels.some(label=>label.toLowerCase()==="mcqs")
+    state.nonMcqPosts = state.allPosts.filter(post =>
+      !post.labels.some(label => label.toLowerCase() === "mcqs")
     );
 
-    mcqPosts=allPosts
-      .filter(post=>post.labels.some(label=>label.toLowerCase()==="mcqs"))
-      .map(post=>({...post,questions:extractQuestions(post)}))
-      .filter(post=>post.questions.length>0);
+    state.mcqPosts = state.allPosts
+      .filter(post => post.labels.some(label => label.toLowerCase() === "mcqs"))
+      .map(post => ({ ...post, questions: extractQuestions(post) }))
+      .filter(post => post.questions.length > 0);
 
     renderReadingCategories();
     renderReadingByCategories();
@@ -715,264 +696,241 @@ async function init(){
 
     renderMcqCategories();
     renderLessons();
-
-    const total=mcqPosts.reduce((sum,p)=>sum+p.questions.length,0);
-    trackEvent("content_loaded",{
-      article_count:nonMcqPosts.length,
-      mcq_article_count:mcqPosts.length,
-      available_questions:total
-    });
-
-  }catch(error){
-    console.error("Blogger loading error:",error);
-
-    const errHtml='<div class="error">Unable to connect to Blogger. Please check your connection and refresh.</div>';
-    document.getElementById("readingGroups").innerHTML=errHtml;
-    document.getElementById("nonMcqGroups").innerHTML=errHtml;
-    document.getElementById("mcqList").innerHTML=errHtml;
-    trackEvent("content_load_error");
+  } catch (error) {
+    const errHtml = '<div class="error">Unable to connect to Blogger right now. Please check your internet connection and refresh.</div>';
+    document.getElementById("readingGroups").innerHTML = errHtml;
+    document.getElementById("nonMcqGroups").innerHTML = errHtml;
+    document.getElementById("mcqList").innerHTML = errHtml;
   }
 }
 
-/* Categories helper */
-function availableCategories(posts){
-  const found=new Set();
-  posts.forEach(post=>post.labels.forEach(label=>{
-    if(label.toLowerCase()!=="mcqs")found.add(label);
+function availableCategories(posts) {
+  const found = new Set();
+  posts.forEach(post => post.labels.forEach(label => {
+    if (label.toLowerCase() !== "mcqs") found.add(label);
   }));
-
-  const ordered=CATEGORY_ORDER.filter(x=>found.has(x));
-  const extra=[...found].filter(x=>!CATEGORY_ORDER.includes(x));
+  const ordered = CONFIG.CATEGORY_ORDER.filter(x => found.has(x));
+  const extra = [...found].filter(x => !CONFIG.CATEGORY_ORDER.includes(x));
   return ordered.concat(extra);
 }
 
-function renderCategoryButtons(containerId,posts,selected,onSelect){
-  const container=document.getElementById(containerId);
-  const categories=availableCategories(posts);
-  container.innerHTML="";
+function renderCategoryButtons(containerId, posts, selected, onSelect) {
+  const container = document.getElementById(containerId);
+  const categories = availableCategories(posts);
+  container.innerHTML = "";
 
-  const allButton=document.createElement("button");
-  allButton.className="chip"+(selected==="All"?" active":"");
-  allButton.textContent="All";
-  allButton.onclick=()=>onSelect("All");
+  const allButton = document.createElement("button");
+  allButton.className = "chip" + (selected === "All" ? " active" : "");
+  allButton.textContent = "All";
+  allButton.onclick = () => onSelect("All");
   container.appendChild(allButton);
 
-  categories.forEach(category=>{
-    const btn=document.createElement("button");
-    btn.className="chip"+(selected===category?" active":"");
-    btn.textContent=category;
-    btn.onclick=()=>onSelect(category);
+  categories.forEach(category => {
+    const btn = document.createElement("button");
+    btn.className = "chip" + (selected === category ? " active" : "");
+    btn.textContent = category;
+    btn.onclick = () => onSelect(category);
     container.appendChild(btn);
   });
 }
 
 /* ==========================================
-   READING TAB: Each category + its articles
-   "Read more" opens Blogger
+   READING LIBRARY (Grouped by Category + Read More on Blogger)
 ========================================== */
-function renderReadingCategories(){
-  renderCategoryButtons("readCategories",nonMcqPosts,selectedReadCategory,category=>{
-    selectedReadCategory=category;
+function renderReadingCategories() {
+  renderCategoryButtons("readCategories", state.nonMcqPosts, state.selectedReadCategory, category => {
+    state.selectedReadCategory = category;
     renderReadingCategories();
     renderReadingByCategories();
-    trackEvent("category_select",{section_name:"read",category_name:category});
   });
 }
 
-function renderReadingByCategories(){
-  const container=document.getElementById("readingGroups");
-  container.innerHTML="";
+function renderReadingByCategories() {
+  const container = document.getElementById("readingGroups");
+  container.innerHTML = "";
 
-  const categories=availableCategories(nonMcqPosts);
-  const targetCategories=selectedReadCategory==="All"
+  const categories = availableCategories(state.nonMcqPosts);
+  const targetCategories = state.selectedReadCategory === "All"
     ? (categories.length ? categories : ["General"])
-    : [selectedReadCategory];
+    : [state.selectedReadCategory];
 
-  let renderedAny=false;
+  let renderedAny = false;
 
-  targetCategories.forEach(cat=>{
-    const catPosts=nonMcqPosts.filter(p=>
-      cat==="General" ? p.labels.length===0 : p.labels.includes(cat)
+  targetCategories.forEach(cat => {
+    const catPosts = state.nonMcqPosts.filter(p =>
+      cat === "General" ? p.labels.length === 0 : p.labels.includes(cat)
     );
-    if(!catPosts.length)return;
-    renderedAny=true;
+    if (!catPosts.length) return;
+    renderedAny = true;
 
-    const group=document.createElement("div");
-    group.className="category-group";
+    const group = document.createElement("div");
+    group.className = "category-group";
 
-    const header=document.createElement("div");
-    header.className="category-header";
+    const header = document.createElement("div");
+    header.className = "category-header";
 
-    const title=document.createElement("div");
-    title.className="category-title";
-    title.textContent="📂 "+cat;
+    const title = document.createElement("div");
+    title.className = "category-title";
+    title.textContent = `📂 ${cat}`;
 
-    const count=document.createElement("span");
-    count.className="category-count";
-    count.textContent=`${catPosts.length} ${catPosts.length===1?"article":"articles"}`;
+    const count = document.createElement("span");
+    count.className = "category-count";
+    count.textContent = `${catPosts.length} ${catPosts.length === 1 ? "article" : "articles"}`;
 
-    header.append(title,count);
+    header.append(title, count);
     group.appendChild(header);
 
-    catPosts.forEach(post=>{
-      const card=document.createElement("div");
-      card.className="article-card";
-      card.style.cursor="default";
+    catPosts.forEach(post => {
+      const card = document.createElement("div");
+      card.className = "article-card";
 
-      const pTitle=document.createElement("div");
-      pTitle.className="article-title";
-      pTitle.textContent=post.title;
+      const pTitle = document.createElement("div");
+      pTitle.className = "article-title";
+      pTitle.textContent = post.title;
 
-      const meta=document.createElement("div");
-      meta.className="article-meta";
-      meta.textContent=formatDate(post.date);
+      const meta = document.createElement("div");
+      meta.className = "article-meta";
+      meta.textContent = formatDate(post.date);
 
-      const desc=document.createElement("div");
-      desc.className="article-desc";
-      desc.textContent=post.excerpt||"Open this article on Blogger to read the full post.";
+      const desc = document.createElement("div");
+      desc.className = "article-desc";
+      desc.textContent = post.excerpt || "Click Read more to view the full article on Blogger.";
 
-      const footerRow=document.createElement("div");
-      footerRow.style.marginTop="12px";
-      footerRow.style.display="flex";
-      footerRow.style.justifyContent="space-between";
-      footerRow.style.alignItems="center";
-      footerRow.style.gap="8px";
-      footerRow.style.flexWrap="wrap";
+      const footerRow = document.createElement("div");
+      footerRow.className = "card-footer";
 
-      const tags=document.createElement("div");
-      post.labels.filter(x=>x.toLowerCase()!=="mcqs").forEach(label=>{
-        const tag=document.createElement("span");
-        tag.className="tag";
-        tag.textContent=label;
+      const tags = document.createElement("div");
+      post.labels.filter(x => x.toLowerCase() !== "mcqs").forEach(label => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = label;
         tags.appendChild(tag);
       });
 
-      const readMoreBtn=document.createElement("a");
-      readMoreBtn.className="blue-btn";
-      readMoreBtn.href=post.url;
-      readMoreBtn.target="_blank";
-      readMoreBtn.rel="noopener";
-      readMoreBtn.textContent="Read more on Blogger ↗";
-      readMoreBtn.onclick=()=>trackEvent("article_read_more_blogger",{
-        article_title:post.title,
-        category:cat
+      const readMoreBtn = document.createElement("a");
+      readMoreBtn.className = "blue-btn";
+      readMoreBtn.href = post.url;
+      readMoreBtn.target = "_blank";
+      readMoreBtn.rel = "noopener";
+      readMoreBtn.textContent = "Read more on Blogger ↗";
+      readMoreBtn.onclick = () => trackEvent("article_read_more_blogger", {
+        article_title: post.title,
+        category: cat
       });
 
-      footerRow.append(tags,readMoreBtn);
-      card.append(pTitle,meta,desc,footerRow);
+      footerRow.append(tags, readMoreBtn);
+      card.append(pTitle, meta, desc, footerRow);
       group.appendChild(card);
     });
 
     container.appendChild(group);
   });
 
-  if(!renderedAny){
-    container.innerHTML='<div class="empty">📚 No articles found in this category yet.</div>';
+  if (!renderedAny) {
+    container.innerHTML = '<div class="empty">📚 No articles found in this category yet.</div>';
   }
 }
 
 /* ==========================================
-   NON-MCQ TOPICS TAB: Fixed inside app
-   (No redirect to Blogger)
+   CLINICAL TOPICS HUB (Fixed inside Duolingo UI - NO Redirect)
 ========================================== */
-function renderNonMcqCategories(){
-  renderCategoryButtons("nonMcqCategories",nonMcqPosts,selectedNonMcqCategory,category=>{
-    selectedNonMcqCategory=category;
+function renderNonMcqCategories() {
+  renderCategoryButtons("nonMcqCategories", state.nonMcqPosts, state.selectedNonMcqCategory, category => {
+    state.selectedNonMcqCategory = category;
     closeFixedArticle();
     renderNonMcqCategories();
     renderNonMcqByCategories();
-    trackEvent("category_select",{section_name:"topics_hub",category_name:category});
   });
 }
 
-function renderNonMcqByCategories(){
-  const container=document.getElementById("nonMcqGroups");
-  container.style.display="block";
-  container.innerHTML="";
+function renderNonMcqByCategories() {
+  const container = document.getElementById("nonMcqGroups");
+  container.style.display = "block";
+  container.innerHTML = "";
 
-  const categories=availableCategories(nonMcqPosts);
-  const targetCategories=selectedNonMcqCategory==="All"
+  const categories = availableCategories(state.nonMcqPosts);
+  const targetCategories = state.selectedNonMcqCategory === "All"
     ? (categories.length ? categories : ["General"])
-    : [selectedNonMcqCategory];
+    : [state.selectedNonMcqCategory];
 
-  let renderedAny=false;
+  let renderedAny = false;
 
-  targetCategories.forEach(cat=>{
-    const catPosts=nonMcqPosts.filter(p=>
-      cat==="General" ? p.labels.length===0 : p.labels.includes(cat)
+  targetCategories.forEach(cat => {
+    const catPosts = state.nonMcqPosts.filter(p =>
+      cat === "General" ? p.labels.length === 0 : p.labels.includes(cat)
     );
-    if(!catPosts.length)return;
-    renderedAny=true;
+    if (!catPosts.length) return;
+    renderedAny = true;
 
-    const group=document.createElement("div");
-    group.className="category-group";
+    const group = document.createElement("div");
+    group.className = "category-group";
 
-    const header=document.createElement("div");
-    header.className="category-header";
+    const header = document.createElement("div");
+    header.className = "category-header";
 
-    const title=document.createElement("div");
-    title.className="category-title";
-    title.textContent="🩺 "+cat;
+    const title = document.createElement("div");
+    title.className = "category-title";
+    title.textContent = `🩺 ${cat}`;
 
-    const count=document.createElement("span");
-    count.className="category-count";
-    count.textContent=`${catPosts.length} ${catPosts.length===1?"item":"items"}`;
+    const count = document.createElement("span");
+    count.className = "category-count";
+    count.textContent = `${catPosts.length} ${catPosts.length === 1 ? "guide" : "guides"}`;
 
-    header.append(title,count);
+    header.append(title, count);
     group.appendChild(header);
 
-    catPosts.forEach(post=>{
-      const card=document.createElement("div");
-      card.className="lesson-card";
+    catPosts.forEach(post => {
+      const card = document.createElement("div");
+      card.className = "lesson-card";
 
-      const info=document.createElement("div");
-      info.className="lesson-info";
+      const info = document.createElement("div");
+      info.className = "lesson-info";
 
-      const h3=document.createElement("h3");
-      h3.textContent=post.title;
+      const h3 = document.createElement("h3");
+      h3.textContent = post.title;
 
-      const p=document.createElement("p");
-      p.textContent=post.excerpt||"Read this clinical note right here in Duolingo view.";
+      const p = document.createElement("p");
+      p.textContent = post.excerpt || "Open this guide right inside the app.";
 
-      info.append(h3,p);
+      info.append(h3, p);
 
-      const icon=document.createElement("div");
-      icon.className="lesson-icon";
-      icon.textContent="📘";
+      const icon = document.createElement("div");
+      icon.className = "lesson-icon";
+      icon.textContent = "📘";
 
-      const openBtn=document.createElement("button");
-      openBtn.className="primary";
-      openBtn.textContent="Open";
-      openBtn.onclick=()=>openFixedArticle(post,cat);
+      const openBtn = document.createElement("button");
+      openBtn.className = "primary";
+      openBtn.textContent = "Read Here";
+      openBtn.onclick = () => openFixedArticle(post, cat);
 
-      card.append(info,icon,openBtn);
+      card.append(info, icon, openBtn);
       group.appendChild(card);
     });
 
     container.appendChild(group);
   });
 
-  if(!renderedAny){
-    container.innerHTML='<div class="empty">🧩 No non-MCQ items found in this category yet.</div>';
+  if (!renderedAny) {
+    container.innerHTML = '<div class="empty">🧩 No sections found in this category yet.</div>';
   }
 }
 
-function openFixedArticle(post, cat){
-  document.getElementById("nonMcqGroups").style.display="none";
-  document.getElementById("nonMcqCategories").style.display="none";
+function openFixedArticle(post, cat) {
+  document.getElementById("nonMcqGroups").style.display = "none";
+  document.getElementById("nonMcqCategories").style.display = "none";
 
-  const view=document.getElementById("fixedArticleView");
-  view.style.display="block";
+  const view = document.getElementById("fixedArticleView");
+  view.style.display = "block";
 
-  const safeBody=sanitizeArticleHTML(post.content)||`<p>${escapeHTML(post.excerpt)}</p>`;
+  const safeBody = sanitizeArticleHTML(post.content) || `<p>${escapeHTML(post.excerpt)}</p>`;
 
-  view.innerHTML=`
+  view.innerHTML = `
     <div class="reader-top">
       <button class="secondary" onclick="closeFixedArticle()">← Back to Sections</button>
-      <span class="topic-label" style="margin:0">${escapeHTML(cat||"Section")}</span>
+      <span class="topic-label">${escapeHTML(cat || "Section")}</span>
     </div>
     <div class="reader-card">
-      <div class="article-meta">${escapeHTML(formatDate(post.date))} · Stay in App Mode</div>
+      <div class="article-meta">${escapeHTML(formatDate(post.date))} · In-App Study Mode</div>
       <h2 class="reader-title">${escapeHTML(post.title)}</h2>
       <div class="reader-body">${safeBody}</div>
       <div class="reader-footer">
@@ -980,338 +938,132 @@ function openFixedArticle(post, cat){
       </div>
     </div>
   `;
-
-  trackEvent("fixed_topic_opened",{
-    article_title:post.title,
-    category:cat||"General"
-  });
 }
 
-function closeFixedArticle(){
-  const view=document.getElementById("fixedArticleView");
-  view.style.display="none";
-  view.innerHTML="";
-  document.getElementById("nonMcqCategories").style.display="flex";
-  document.getElementById("nonMcqGroups").style.display="block";
+function closeFixedArticle() {
+  const view = document.getElementById("fixedArticleView");
+  view.style.display = "none";
+  view.innerHTML = "";
+  document.getElementById("nonMcqCategories").style.display = "flex";
+  document.getElementById("nonMcqGroups").style.display = "block";
 }
 
 /* ==========================================
-   MCQ LESSONS & ENHANCED QUIZ
+   MCQs ENGINE (Duolingo Style)
 ========================================== */
-function renderMcqCategories(){
-  renderCategoryButtons("mcqCategories",mcqPosts,selectedMcqCategory,category=>{
-    selectedMcqCategory=category;
+function renderMcqCategories() {
+  renderCategoryButtons("mcqCategories", state.mcqPosts, state.selectedMcqCategory, category => {
+    state.selectedMcqCategory = category;
     renderMcqCategories();
     renderLessons();
-    trackEvent("category_select",{section_name:"mcqs",category_name:category});
   });
 }
 
-function renderLessons(){
-  const container=document.getElementById("mcqList");
-  container.style.display="block";
-  document.getElementById("quizArea").style.display="none";
-  container.innerHTML="";
+function renderLessons() {
+  const container = document.getElementById("mcqList");
+  container.style.display = "block";
+  document.getElementById("quizArea").style.display = "none";
+  container.innerHTML = "";
 
-  const posts=mcqPosts.filter(post=>
-    selectedMcqCategory==="All"||post.labels.includes(selectedMcqCategory)
+  const posts = state.mcqPosts.filter(post =>
+    state.selectedMcqCategory === "All" || post.labels.includes(state.selectedMcqCategory)
   );
 
-  if(!posts.length){
-    container.innerHTML='<div class="empty">🎯 No MCQ lessons found in this category yet.</div>';
+  if (!posts.length) {
+    container.innerHTML = '<div class="empty">🎯 No MCQ lessons found in this category yet.</div>';
     return;
   }
 
-  posts.forEach(post=>{
-    const card=document.createElement("div");
-    card.className="lesson-card";
+  posts.forEach(post => {
+    const card = document.createElement("div");
+    card.className = "lesson-card";
 
-    const info=document.createElement("div");
-    info.className="lesson-info";
+    const info = document.createElement("div");
+    info.className = "lesson-info";
 
-    const title=document.createElement("h3");
-    title.textContent=post.title;
+    const title = document.createElement("h3");
+    title.textContent = post.title;
 
-    const detail=document.createElement("p");
-    const category=post.labels.filter(x=>x.toLowerCase()!=="mcqs").join(" • ");
-    detail.textContent=`${post.questions.length} questions`+(category?" • "+category:"");
+    const detail = document.createElement("p");
+    const category = post.labels.filter(x => x.toLowerCase() !== "mcqs").join(" • ");
+    detail.textContent = `${post.questions.length} questions` + (category ? ` • ${category}` : "");
 
-    info.append(title,detail);
+    info.append(title, detail);
 
-    const icon=document.createElement("div");
-    icon.className="lesson-icon";
-    icon.textContent="🎯";
+    const icon = document.createElement("div");
+    icon.className = "lesson-icon";
+    icon.textContent = "🎯";
 
-    const button=document.createElement("button");
-    button.className="primary";
-    button.textContent="Start";
-    button.onclick=()=>startLesson(post);
+    const button = document.createElement("button");
+    button.className = "primary";
+    button.textContent = "Start";
+    button.onclick = () => startLesson(post);
 
-    card.append(info,icon,button);
+    card.append(info, icon, button);
     container.appendChild(card);
   });
 }
 
-function shuffleArray(arr){
-  const copy=arr.slice();
-  for(let i=copy.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]]=[copy[j],copy[i]];
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
 }
 
-function prepareQuestions(rawQuestions){
-  return rawQuestions.map(item=>{
-    if(!shuffleEnabled)return item;
-    const indexed=item.o.map((opt, idx)=>({opt, isCorrect: idx===item.a}));
-    const mixed=shuffleArray(indexed);
+function prepareQuestions(rawQuestions) {
+  return rawQuestions.map(item => {
+    if (!state.shuffleEnabled) return item;
+    const indexed = item.o.map((opt, idx) => ({ opt, isCorrect: idx === item.a }));
+    const mixed = shuffleArray(indexed);
     return {
       ...item,
-      o: mixed.map(x=>x.opt),
-      a: mixed.findIndex(x=>x.isCorrect)
+      o: mixed.map(x => x.opt),
+      a: mixed.findIndex(x => x.isCorrect)
     };
   });
 }
 
-function toggleShuffle(){
-  shuffleEnabled=!shuffleEnabled;
-  const btn=document.getElementById("shuffleBtn");
-  btn.textContent=shuffleEnabled?"🔀 Shuffle: ON":"🔀 Shuffle: OFF";
-  btn.classList.toggle("active-toggle",shuffleEnabled);
+function toggleShuffle() {
+  state.shuffleEnabled = !state.shuffleEnabled;
+  const btn = document.getElementById("shuffleBtn");
+  btn.textContent = state.shuffleEnabled ? "🔀 Shuffle: ON" : "🔀 Shuffle: OFF";
+  btn.classList.toggle("active-toggle", state.shuffleEnabled);
 
-  if(activeLessonPost && document.getElementById("quizArea").style.display!=="none"){
-    startLesson(activeLessonPost);
+  if (state.activeLessonPost && document.getElementById("quizArea").style.display !== "none") {
+    startLesson(state.activeLessonPost);
   }
 }
 
-function startLesson(post){
-  activeLessonPost=post;
-  const baseList=shuffleEnabled?shuffleArray(post.questions):post.questions;
-  currentQuestions=prepareQuestions(baseList);
-  currentQuestionIndex=0;
-  currentCorrect=0;
-  sessionStreak=0;
-  currentLessonTitle=post.title;
+function startLesson(post) {
+  state.activeLessonPost = post;
+  const baseList = state.shuffleEnabled ? shuffleArray(post.questions) : post.questions;
+  state.currentQuestions = prepareQuestions(baseList);
+  state.currentQuestionIndex = 0;
+  state.currentCorrect = 0;
+  state.sessionStreak = 0;
+  state.currentLessonTitle = post.title;
 
-  trackEvent("lesson_started",{
-    lesson_title:post.title,
-    question_count:currentQuestions.length,
-    shuffled:shuffleEnabled
-  });
-
-  document.getElementById("mcqList").style.display="none";
-  document.getElementById("mcqCategories").style.display="none";
-  document.getElementById("quizArea").style.display="block";
+  document.getElementById("mcqList").style.display = "none";
+  document.getElementById("mcqCategories").style.display = "none";
+  document.getElementById("quizArea").style.display = "block";
 
   restoreQuizCard();
   showQuestion();
   getAudio();
 }
 
-function backToLessons(){
-  document.getElementById("quizArea").style.display="none";
-  document.getElementById("mcqCategories").style.display="flex";
-  document.getElementById("mcqList").style.display="block";
+function backToLessons() {
+  document.getElementById("quizArea").style.display = "none";
+  document.getElementById("mcqCategories").style.display = "flex";
+  document.getElementById("mcqList").style.display = "block";
 }
 
-function showQuestion(){
-  currentAnswered=false;
-
-  const q=currentQuestions[currentQuestionIndex];
-  const total=currentQuestions.length;
-
-  document.getElementById("quizProgress").style.width=
-    (currentQuestionIndex/total*100)+"%";
-
-  document.getElementById("quizCount").textContent=
-    `${currentQuestionIndex+1}/${total}`;
-
-  document.getElementById("questionTopic").textContent=q.topic;
-  document.getElementById("sessionStreak").textContent=`⚡ Session: ${sessionStreak}`;
-  document.getElementById("questionText").textContent=q.q;
-
-  const optionsArea=document.getElementById("optionsArea");
-  optionsArea.innerHTML="";
-
-  document.getElementById("feedback").className="feedback";
-  document.getElementById("nextWrap").style.display="none";
-
-  const letters=["A","B","C","D","E","F"];
-
-  q.o.forEach((option,index)=>{
-    const button=document.createElement("button");
-    button.className="option";
-
-    const letter=document.createElement("span");
-    letter.className="option-letter";
-    letter.textContent=letters[index]||String(index+1);
-
-    const text=document.createElement("span");
-    text.textContent=option;
-
-    button.append(letter,text);
-    button.onclick=()=>chooseAnswer(index);
-    optionsArea.appendChild(button);
-  });
-}
-
-function chooseAnswer(selected){
-  if(currentAnswered)return;
-  currentAnswered=true;
-
-  const q=currentQuestions[currentQuestionIndex];
-  const buttons=[...document.querySelectorAll(".option")];
-  const isCorrect=selected===q.a;
-
-  trackEvent("question_answered",{
-    lesson_title:currentLessonTitle,
-    question_number:currentQuestionIndex+1,
-    is_correct:isCorrect,
-    topic:q.topic
-  });
-
-  buttons.forEach((button,index)=>{
-    button.disabled=true;
-    if(index===q.a)button.classList.add("correct");
-    if(index===selected&&!isCorrect)button.classList.add("wrong");
-  });
-
-  progress.completed++;
-
-  const feedback=document.getElementById("feedback");
-  const title=document.getElementById("feedbackTitle");
-  const explanation=document.getElementById("feedbackText");
-  const pearl=document.getElementById("pearlText");
-
-  feedback.className="feedback show "+(isCorrect?"good":"bad");
-
-  if(isCorrect){
-    currentCorrect++;
-    sessionStreak++;
-    progress.correct++;
-    progress.xp+=10;
-    progress.streak++;
-    progress.bestStreak=Math.max(progress.bestStreak,progress.streak);
-
-    title.textContent=randomItem([
-      "🎉 Excellent!","🥳 Amazing!","🔥 Brilliant!","💚 Correct!","🏆 Great job!"
-    ]);
-
-    explanation.textContent=
-      "That's the correct answer! You earned 10 XP. Keep your streak alive!";
-
-    playCorrectSound();
-    vibrate([40,40,70]);
-    createEmojiBurst("🎉");
-  }else{
-    sessionStreak=0;
-    progress.streak=0;
-
-    title.textContent=randomItem([
-      "😅 Not quite!","💪 Keep trying!","🤓 Good attempt!","❤️ Learn and grow!"
-    ]);
-
-    explanation.textContent=
-      "The correct answer is: "+q.o[q.a]+". Review the explanation below.";
-
-    playWrongSound();
-    vibrate([100]);
-    createEmojiBurst("💪");
-  }
-
-  document.getElementById("sessionStreak").textContent=`⚡ Session: ${sessionStreak}`;
-
-  pearl.innerHTML="";
-
-  const explanationTitle=document.createElement("strong");
-  explanationTitle.textContent="Explanation: ";
-
-  const explanationContent=document.createElement("span");
-  explanationContent.textContent=q.e||"Review this question and its correct answer.";
-
-  pearl.append(explanationTitle,explanationContent);
-
-  if(q.p){
-    const pearlBox=document.createElement("p");
-    pearlBox.style.margin="10px 0 0";
-
-    const label=document.createElement("strong");
-    label.textContent="💡 Clinical Pearl: ";
-
-    pearlBox.append(label,document.createTextNode(q.p));
-    pearl.appendChild(pearlBox);
-  }
-
-  document.getElementById("nextButton").textContent=
-    currentQuestionIndex===currentQuestions.length-1
-      ?"See Results 🏆":"Continue ➜";
-
-  document.getElementById("nextWrap").style.display="block";
-  saveProgress();
-}
-
-function nextQuestion(){
-  if(!currentAnswered)return;
-
-  if(currentQuestionIndex<currentQuestions.length-1){
-    currentQuestionIndex++;
-    showQuestion();
-  }else{
-    showResults();
-  }
-}
-
-function showResults(){
-  document.getElementById("quizProgress").style.width="100%";
-  document.getElementById("quizCount").textContent=
-    currentQuestions.length+"/"+currentQuestions.length;
-
-  const percentage=Math.round(currentCorrect/currentQuestions.length*100);
-
-  trackEvent("lesson_complete",{
-    lesson_title:currentLessonTitle,
-    total_questions:currentQuestions.length,
-    correct_answers:currentCorrect,
-    score_percentage:percentage
-  });
-
-  let emoji="💪",message="Keep practicing. Every attempt makes you better!";
-
-  if(percentage>=90){
-    emoji="🏆";
-    message="Outstanding performance! You are doing great!";
-  }else if(percentage>=70){
-    emoji="🥳";
-    message="Great work! Your clinical knowledge is growing!";
-  }else if(percentage>=50){
-    emoji="😊";
-    message="Good effort! Review the explanations and try again.";
-  }
-
-  playCompleteSound();
-
-  const card=document.getElementById("quizCardBox");
-  card.innerHTML=`
-    <div class="result">
-      <div class="result-emoji">${emoji}</div>
-      <h2>Lesson completed!</h2>
-      <p>${escapeHTML(currentLessonTitle)}</p>
-      <div class="result-score">
-        <div style="font-size:25px">${currentCorrect}/${currentQuestions.length}</div>
-        <div>${percentage}% correct</div>
-        <div style="margin-top:8px;color:#398b00">⚡ +${currentCorrect*10} XP earned</div>
-      </div>
-      <p>${message}</p>
-      <button class="primary full" onclick="restartLesson()">🔄 Try Again</button>
-      <button class="secondary full" style="margin-top:12px" onclick="finishLesson()">Choose Another Lesson</button>
-    </div>
-  `;
-}
-
-function restoreQuizCard(){
-  const card=document.getElementById("quizCardBox");
-  card.innerHTML=`
+function restoreQuizCard() {
+  const card = document.getElementById("quizCardBox");
+  card.innerHTML = `
     <div class="quiz-meta-bar">
       <div class="topic-label" id="questionTopic">Topic</div>
       <div class="mini-streak" id="sessionStreak">⚡ Session: 0</div>
@@ -1329,78 +1081,75 @@ function restoreQuizCard(){
   `;
 }
 
-function restartLesson(){
-  if(activeLessonPost){
-    startLesson(activeLessonPost);
-  }
-}
+function showQuestion() {
+  state.currentAnswered = false;
+  const q = state.currentQuestions[state.currentQuestionIndex];
+  const total = state.currentQuestions.length;
 
-function finishLesson(){
-  restoreQuizCard();
-  backToLessons();
-}
+  document.getElementById("quizProgress").style.width = `${(state.currentQuestionIndex / total) * 100}%`;
+  document.getElementById("quizCount").textContent = `${state.currentQuestionIndex + 1}/${total}`;
+  document.getElementById("questionTopic").textContent = q.topic;
+  document.getElementById("sessionStreak").textContent = `⚡ Session: ${state.sessionStreak}`;
+  document.getElementById("questionText").textContent = q.q;
 
-/* Keyboard shortcuts for MCQs */
-document.addEventListener("keydown", e=>{
-  const quizVisible=document.getElementById("quizArea")?.style.display!=="none";
-  if(!quizVisible)return;
+  const optionsArea = document.getElementById("optionsArea");
+  optionsArea.innerHTML = "";
+  document.getElementById("feedback").className = "feedback";
+  document.getElementById("nextWrap").style.display = "none";
 
-  const key=e.key.toUpperCase();
-  const map={"A":0,"B":1,"C":2,"D":3,"E":4,"F":5};
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  q.o.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
 
-  if(!currentAnswered && Object.prototype.hasOwnProperty.call(map,key)){
-    const buttons=[...document.querySelectorAll(".option")];
-    if(buttons[map[key]])buttons[map[key]].click();
-  }else if(currentAnswered && e.key==="Enter"){
-    document.getElementById("nextButton")?.click();
-  }
-});
+    const letter = document.createElement("span");
+    letter.className = "option-letter";
+    letter.textContent = letters[index] || String(index + 1);
 
-function randomItem(items){
-  return items[Math.floor(Math.random()*items.length)];
-}
+    const text = document.createElement("span");
+    text.textContent = option;
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#039;"
-  }[char]));
-}
-
-function formatDate(date){
-  if(!date)return "Sudan Med Hub";
-  const d=new Date(date);
-  if(Number.isNaN(d.getTime()))return "Sudan Med Hub";
-  return d.toLocaleDateString(undefined,{
-    year:"numeric",month:"short",day:"numeric"
+    button.append(letter, text);
+    button.onclick = () => chooseAnswer(index);
+    optionsArea.appendChild(button);
   });
 }
 
-function createEmojiBurst(emoji){
-  const symbols=[emoji,"✨","⭐","💚"];
+function chooseAnswer(selected) {
+  if (state.currentAnswered) return;
+  state.currentAnswered = true;
 
-  for(let i=0;i<7;i++){
-    const item=document.createElement("div");
-    item.textContent=randomItem(symbols);
-    item.style.position="fixed";
-    item.style.left=(15+Math.random()*70)+"%";
-    item.style.top=(35+Math.random()*35)+"%";
-    item.style.fontSize=(20+Math.random()*15)+"px";
-    item.style.pointerEvents="none";
-    item.style.zIndex="9999";
-    item.style.transition="all 1s ease";
-    document.body.appendChild(item);
+  const q = state.currentQuestions[state.currentQuestionIndex];
+  const buttons = [...document.querySelectorAll(".option")];
+  const isCorrect = selected === q.a;
 
-    requestAnimationFrame(()=>{
-      item.style.transform=`translateY(-${70+Math.random()*100}px) rotate(${Math.random()*80-40}deg)`;
-      item.style.opacity="0";
-    });
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+    if (index === q.a) button.classList.add("correct");
+    if (index === selected && !isCorrect) button.classList.add("wrong");
+  });
 
-    setTimeout(()=>item.remove(),1100);
-  }
-}
+  state.progress.completed++;
+  const feedback = document.getElementById("feedback");
+  const title = document.getElementById("feedbackTitle");
+  const explanation = document.getElementById("feedbackText");
+  const pearl = document.getElementById("pearlText");
 
-init();
-</script>
-</body>
-</html>
+  feedback.className = "feedback show " + (isCorrect ? "good" : "bad");
+
+  if (isCorrect) {
+    state.currentCorrect++;
+    state.sessionStreak++;
+    state.progress.correct++;
+    state.progress.xp += 10;
+    state.progress.streak++;
+    state.progress.bestStreak = Math.max(state.progress.bestStreak, state.progress.streak);
+
+    title.textContent = randomItem(["🎉 Excellent!", "🥳 Amazing!", "🔥 Brilliant!", "💚 Correct!", "🏆 Great job!"]);
+    explanation.textContent = "That's the correct answer! You earned +10 XP.";
+    playCorrectSound();
+    vibrate([40, 40, 70]);
+    createEmojiBurst("🎉");
+  } else {
+    state.sessionStreak = 0;
+    state.progress.streak = 
