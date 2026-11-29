@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +20,7 @@ gtag('config', 'G-PQJ16K7E2K', {
 
 <style>
 :root{
-  --green:#58cc02;--green-dark:#46a302;--blue:#1cb0f6;
+  --green:#58cc02;--green-dark:#46a302;--blue:#1cb0f6;--blue-dark:#0d94d4;
   --red:#ff4b4b;--yellow:#ffc800;--ink:#263238;
   --muted:#77838f;--bg:#f7f9fc;--card:#fff;
   --line:#e5eaf0;--shadow:0 3px 0 #e3e8ee;
@@ -30,19 +29,21 @@ gtag('config', 'G-PQJ16K7E2K', {
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 button{font:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.65}
-.app{max-width:850px;margin:auto;min-height:100vh;padding:18px 15px 100px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.app{max-width:880px;margin:auto;min-height:100vh;padding:18px 15px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{width:45px;height:45px;border-radius:14px;background:#e9f9dc;display:grid;place-items:center;font-size:25px}
 .brand h1{font-size:20px;margin:0 0 4px;font-weight:900}
 .brand p{font-size:12px;color:var(--muted);margin:0}
-.sound-btn{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 12px;font-weight:bold;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 20px}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sound-btn,.blog-link{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 12px;font-weight:bold;color:var(--ink);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.blog-link{border-color:#bfe6ff;background:#f0f9ff;color:#1479ad}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 18px}
 .stat{background:white;border:1px solid var(--line);border-radius:15px;padding:13px 8px;text-align:center}
 .stat strong{display:block;font-size:20px;margin-bottom:4px}
 .stat span{font-size:11px;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
-.tab{border:1px solid var(--line);background:white;border-radius:13px;padding:13px 5px;font-weight:800;color:#687582;box-shadow:var(--shadow)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.tab{border:1px solid var(--line);background:white;border-radius:13px;padding:12px 6px;font-weight:800;color:#687582;box-shadow:var(--shadow);font-size:13px}
 .tab.active{background:#eaf8df;border-color:#b9e69a;color:#398b00;box-shadow:0 3px 0 #b9e69a}
 .panel{display:none}.panel.active{display:block}
 .section-title{font-size:22px;font-weight:900;margin:12px 0 6px}
@@ -50,20 +51,42 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .category-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .chip{border:1px solid var(--line);background:white;color:#52616e;padding:9px 13px;border-radius:30px;font-size:13px;font-weight:800}
 .chip.active{background:#e9f9dc;border-color:#9bdb6c;color:#398b00}
-.article-card,.lesson-card,.quiz-card,.progress-card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+
+/* Category grouped sections for Reading & Non-MCQ Topics */
+.category-group{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;box-shadow:var(--shadow)}
+.category-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.category-title{font-size:17px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px}
+.category-count{font-size:12px;font-weight:800;background:#f0f4f8;color:#52616e;padding:5px 10px;border-radius:20px}
+
+.article-card,.lesson-card,.quiz-card,.progress-card,.reader-card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.category-group .article-card,.category-group .lesson-card{box-shadow:none;background:#fafbfd;margin:10px 0}
 .article-card{cursor:pointer;transition:.15s}.article-card:active{transform:translateY(2px)}
-.article-title{font-size:16px;font-weight:900;line-height:1.45;margin-bottom:8px}
-.article-meta{font-size:11px;color:var(--muted);margin:8px 0}
+.article-title{font-size:16px;font-weight:900;line-height:1.45;margin-bottom:6px}
+.article-meta{font-size:11px;color:var(--muted);margin:6px 0}
 .article-desc{font-size:13px;color:#63717d;line-height:1.6}
-.tag{display:inline-block;background:#eef6ff;color:#2879ae;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;margin:3px 4px 3px 0}
-.primary{background:var(--green);color:white;border:0;border-radius:13px;padding:14px 18px;font-weight:900;box-shadow:0 4px 0 var(--green-dark)}
+.tag{display:inline-block;background:#eef6ff;color:#2879ae;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;margin:4px 4px 2px 0}
+
+.primary{background:var(--green);color:white;border:0;border-radius:13px;padding:13px 18px;font-weight:900;box-shadow:0 4px 0 var(--green-dark);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .primary:active{transform:translateY(3px);box-shadow:none}
-.secondary{background:white;color:#65727e;border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-weight:800}
+.blue-btn{background:var(--blue);color:white;border:0;border-radius:13px;padding:12px 16px;font-weight:900;box-shadow:0 4px 0 var(--blue-dark);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.blue-btn:active{transform:translateY(3px);box-shadow:none}
+.secondary{background:white;color:#65727e;border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.secondary.active-toggle{border-color:#9bdb6c;background:#eaf8df;color:#398b00}
 .full{width:100%}
+
 .lesson-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lesson-info{flex:1}.lesson-info h3{font-size:15px;line-height:1.45;margin:0 0 7px}
+.lesson-info{flex:1}.lesson-info h3{font-size:15px;line-height:1.45;margin:0 0 6px}
 .lesson-info p{font-size:12px;color:var(--muted);margin:0}
-.lesson-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#eaf8df;font-size:23px}
+.lesson-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#eaf8df;font-size:23px;flex:0 0 45px}
+
+/* In-app reader */
+.reader-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.reader-title{font-size:22px;font-weight:900;line-height:1.4;margin:8px 0}
+.reader-body{font-size:15px;line-height:1.8;color:#2e3b42;margin-top:16px;overflow-wrap:break-word}
+.reader-body img{max-width:100%;height:auto;border-radius:12px;margin:12px 0}
+.reader-body pre,.reader-body code{background:#f2f5f8;border-radius:8px;padding:2px 6px;font-size:13px}
+.reader-footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
 .empty{background:white;border:1px dashed #ccd5de;border-radius:15px;padding:25px;text-align:center;color:var(--muted);line-height:1.7}
 .loading{text-align:center;padding:30px;color:var(--muted)}
 .error{color:#c53b3b;background:#fff0f0;padding:13px;border-radius:12px;font-size:13px}
@@ -71,7 +94,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .progress-track{height:12px;background:#e5eaf0;border-radius:20px;flex:1;overflow:hidden}
 .progress-fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:.3s}
 .quiz-count{font-size:12px;color:var(--muted);font-weight:800;white-space:nowrap}
-.topic-label{display:inline-block;background:#eaf8df;color:#398b00;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:900;margin-bottom:12px}
+.quiz-meta-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.topic-label{display:inline-block;background:#eaf8df;color:#398b00;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:900}
+.mini-streak{font-size:12px;font-weight:800;color:#d97706;background:#fffbeb;border:1px solid #fde68a;padding:5px 10px;border-radius:8px}
 .question{font-size:20px;font-weight:900;line-height:1.55;margin:5px 0 20px}
 .option{display:flex;align-items:center;gap:12px;width:100%;background:white;border:2px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;text-align:left;color:var(--ink);font-size:14px;font-weight:700;line-height:1.5;transition:.15s}
 .option-letter{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#f0f3f6;display:grid;place-items:center;font-weight:900}
@@ -88,8 +113,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .feedback .pearl{background:#fff;border-radius:10px;padding:11px;color:#52616e;font-size:13px;line-height:1.6}
 .feedback .pearl strong{color:#398b00}
 .next-wrap{margin:18px 0}
-.quiz-actions{display:flex;gap:9px;justify-content:space-between;margin:12px 0}
-.quiz-actions button{flex:1}
+.quiz-actions{display:flex;gap:9px;justify-content:space-between;margin:12px 0;flex-wrap:wrap}
+.quiz-actions button{flex:1;min-width:110px}
 .result{text-align:center;padding:25px 15px}
 .result-emoji{font-size:65px;margin:10px}
 .result h2{font-size:25px;margin:10px}
@@ -101,11 +126,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin:16px 0}
 footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
 @keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:scale(1);opacity:1}}
+@media(max-width:600px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:480px){
   .app{padding:13px 12px 90px}
   .brand h1{font-size:17px}
   .question{font-size:18px}
   .stat strong{font-size:18px}
+  .lesson-card{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
@@ -121,38 +150,47 @@ footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
       <p>Medical learning • Clinical knowledge</p>
     </div>
   </div>
-  <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 Sound ON</button>
+  <div class="header-actions">
+    <a class="blog-link" href="https://sudanmedic.blogspot.com" target="_blank" rel="noopener" onclick="trackEvent('main_blog_clicked',{source:'header'})">🌐 Blogger</a>
+    <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 Sound ON</button>
+  </div>
 </header>
 
 <div class="stats">
-  <div class="stat"><strong id="xpStat">360</strong><span>⚡ Total XP</span></div>
+  <div class="stat"><strong id="xpStat">0</strong><span>⚡ Total XP</span></div>
   <div class="stat"><strong id="streakStat">0</strong><span>🔥 Correct streak</span></div>
-  <div class="stat"><strong id="doneStat">90</strong><span>📚 Completed</span></div>
+  <div class="stat"><strong id="doneStat">0</strong><span>📚 Completed</span></div>
 </div>
 
 <nav class="tabs">
   <button class="tab active" data-tab="learn" onclick="showTab('learn')">🎮 MCQs</button>
-  <button class="tab" data-tab="read" onclick="showTab('read')">📖 Read</button>
+  <button class="tab" data-tab="topics" onclick="showTab('topics')">🧩 Topics Hub</button>
+  <button class="tab" data-tab="read" onclick="showTab('read')">📖 Reading</button>
   <button class="tab" data-tab="progress" onclick="showTab('progress')">🏆 Progress</button>
 </nav>
 
+<!-- 1. MCQs TAB -->
 <section class="panel active" id="learn">
-  <div class="section-title">Let's learn! 🚀</div>
-  <p class="section-sub">Choose a subject, answer one question at a time, and earn XP.</p>
+  <div class="section-title">Interactive MCQs 🚀</div>
+  <p class="section-sub">Choose a subject or lesson, shuffle questions if you like, and earn XP.</p>
   <div id="mcqCategories" class="category-list"></div>
   <div id="mcqList"><div class="loading">Loading your MCQs... ⏳</div></div>
 
   <div id="quizArea" style="display:none">
     <div class="quiz-actions">
       <button class="secondary" onclick="backToLessons()">← Back</button>
-      <button class="secondary" onclick="toggleSound()" id="quizSound">🔊 Sound</button>
+      <button class="secondary" id="shuffleBtn" onclick="toggleShuffle()">🔀 Shuffle: OFF</button>
+      <button class="secondary" onclick="toggleSound()" id="quizSound">🔊 Sound ON</button>
     </div>
     <div class="quiz-top">
       <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
       <div class="quiz-count" id="quizCount">1/10</div>
     </div>
-    <div class="quiz-card">
-      <div class="topic-label" id="questionTopic">Topic</div>
+    <div class="quiz-card" id="quizCardBox">
+      <div class="quiz-meta-bar">
+        <div class="topic-label" id="questionTopic">Topic</div>
+        <div class="mini-streak" id="sessionStreak">⚡ Session: 0</div>
+      </div>
       <div class="question" id="questionText"></div>
       <div id="optionsArea"></div>
       <div class="feedback" id="feedback">
@@ -167,27 +205,38 @@ footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
   </div>
 </section>
 
-<section class="panel" id="read">
-  <div class="section-title">Medical Library 📖</div>
-  <p class="section-sub">Explore medical articles directly from Sudan Med Hub.</p>
-  <div id="readCategories" class="category-list"></div>
-  <div id="articlesList"><div class="loading">Loading articles... ⏳</div></div>
+<!-- 2. FIXED NON-MCQ TOPICS TAB (Duolingo-style inside app, no redirect) -->
+<section class="panel" id="topics">
+  <div class="section-title">Clinical Sections & Articles 🧩</div>
+  <p class="section-sub">Every non-MCQ section and article stays right here inside Sudan Med Hub in a steady learning layout.</p>
+  <div id="nonMcqCategories" class="category-list"></div>
+  <div id="nonMcqGroups"><div class="loading">Loading sections... ⏳</div></div>
+  <div id="fixedArticleView" style="display:none"></div>
 </section>
 
+<!-- 3. READING TAB (Each blog category with its articles; Read More opens Blogger) -->
+<section class="panel" id="read">
+  <div class="section-title">Reading by Category 📖</div>
+  <p class="section-sub">Browse each Blogger category with its articles side-by-side, and use <strong>Read more</strong> to open the full post on Blogger.</p>
+  <div id="readCategories" class="category-list"></div>
+  <div id="readingGroups"><div class="loading">Loading reading categories... ⏳</div></div>
+</section>
+
+<!-- 4. PROGRESS TAB -->
 <section class="panel" id="progress">
   <div class="section-title">Your achievements 🏆</div>
   <p class="section-sub">Every question brings you one step forward.</p>
   <div class="progress-card">
     <h3>📊 Learning progress</h3>
-    <div class="progress-row"><span>Total XP</span><strong id="xpValue">360</strong></div>
-    <div class="progress-row"><span>Questions completed</span><strong id="doneValue">90</strong></div>
-    <div class="progress-row"><span>Correct answers</span><strong id="correctValue">36</strong></div>
-    <div class="progress-row"><span>Accuracy</span><strong id="accuracyValue">40%</strong></div>
+    <div class="progress-row"><span>Total XP</span><strong id="xpValue">0</strong></div>
+    <div class="progress-row"><span>Questions completed</span><strong id="doneValue">0</strong></div>
+    <div class="progress-row"><span>Correct answers</span><strong id="correctValue">0</strong></div>
+    <div class="progress-row"><span>Accuracy</span><strong id="accuracyValue">0%</strong></div>
     <div class="progress-row"><span>Current streak</span><strong id="streakValue">0 🔥</strong></div>
   </div>
   <div class="progress-card">
     <h3>🎖️ Your level</h3>
-    <div id="levelText">Medical Learner</div>
+    <div id="levelText">Medical Learner · Level 1</div>
     <div class="progress-track" style="margin-top:12px">
       <div class="progress-fill" id="levelProgress"></div>
     </div>
@@ -200,54 +249,46 @@ footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
 </div>
 
 <script>
-/* ==========================================
-   SUDAN MED HUB
-   Blogger content + GA4 analytics
-========================================== */
-
 const BLOG_ID = "8386237347151322294";
 const BLOG_URL = "https://sudanmedic.blogspot.com";
 const FEED_URL = `https://www.blogger.com/feeds/${BLOG_ID}/posts/default`;
-const GA_MEASUREMENT_ID = "G-PQJ16K7E2K";
 
 const CATEGORY_ORDER = [
   "Medicine","Surgery","Pediatrics","Psychiatry",
   "Community","Research","general knowledge"
 ];
 
-const STORAGE_KEY = "smh_learning_progress_v2";
+const STORAGE_KEY = "smh_learning_progress_v3";
 
 let allPosts = [];
-let readingPosts = [];
+let nonMcqPosts = [];
 let mcqPosts = [];
 let selectedReadCategory = "All";
+let selectedNonMcqCategory = "All";
 let selectedMcqCategory = "All";
+
+let activeLessonPost = null;
 let currentQuestions = [];
 let currentQuestionIndex = 0;
 let currentCorrect = 0;
+let sessionStreak = 0;
 let currentAnswered = false;
 let currentLessonTitle = "";
+let shuffleEnabled = false;
 let soundEnabled = true;
 let audioContext = null;
 let progress = loadProgress();
 
-/* ==========================================
-   GOOGLE ANALYTICS EVENT TRACKING
-========================================== */
-
+/* Google Analytics */
 function trackEvent(eventName, parameters = {}) {
-  if (typeof window.gtag !== "function") {
-    console.warn("Google Analytics is not loaded yet:", eventName);
-    return;
-  }
-
+  if (typeof window.gtag !== "function") return;
   window.gtag("event", eventName, {
     app_name: "Sudan Med Hub",
     ...parameters
   });
 }
 
-/* Progress storage */
+/* Progress storage (starts cleanly at 0) */
 function loadProgress(){
   try{
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -262,7 +303,7 @@ function loadProgress(){
       };
     }
   }catch(e){}
-  return {xp:360,completed:90,correct:36,streak:0,bestStreak:0};
+  return {xp:0,completed:0,correct:0,streak:0,bestStreak:0};
 }
 
 function saveProgress(){
@@ -307,17 +348,18 @@ function levelName(level){
   return "Medical Learner";
 }
 
-/* Navigation */
+/* Tabs */
 function showTab(tab){
   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
   document.getElementById(tab).classList.add("active");
   document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
 
-  trackEvent("app_section_opened", {
-    section_name: tab
-  });
+  if(tab==="topics"){
+    closeFixedArticle();
+  }
 
+  trackEvent("app_section_opened", { section_name: tab });
   if(tab==="progress")updateStats();
 }
 
@@ -408,9 +450,7 @@ function loadBloggerFeed(){
       reject(new Error("Could not connect to Blogger"));
     };
 
-    script.src=FEED_URL+
-      "?alt=json-in-script&max-results=150&callback="+callback;
-
+    script.src=FEED_URL+"?alt=json-in-script&max-results=150&callback="+callback;
     document.body.appendChild(script);
   });
 }
@@ -426,7 +466,7 @@ function getLabels(entry){
 function getPostUrl(entry){
   const links=entry.link||[];
   const link=links.find(x=>x.rel==="alternate");
-  return link?link.href:"#";
+  return link?link.href:BLOG_URL;
 }
 
 function stripHTML(html){
@@ -436,16 +476,35 @@ function stripHTML(html){
   return (div.textContent||div.innerText||"").replace(/\s+/g," ").trim();
 }
 
-function normalizePost(entry){
+function sanitizeArticleHTML(html){
+  const div=document.createElement("div");
+  div.innerHTML=html||"";
+  div.querySelectorAll("script,style,iframe,object,embed").forEach(el=>el.remove());
+  div.querySelectorAll("*").forEach(el=>{
+    [...el.attributes].forEach(attr=>{
+      if(attr.name.toLowerCase().startsWith("on")){
+        el.removeAttribute(attr.name);
+      }
+    });
+    if(el.tagName==="A"){
+      el.setAttribute("target","_blank");
+      el.setAttribute("rel","noopener");
+    }
+  });
+  return div.innerHTML;
+}
+
+function normalizePost(entry, index){
   const content=getEntryText(entry);
   const labels=getLabels(entry);
   return {
+    id: index,
     title:entry.title?.$t||"Untitled article",
     content:content,
     labels:labels,
     url:getPostUrl(entry),
     date:entry.published?.$t||"",
-    excerpt:stripHTML(content).slice(0,210)
+    excerpt:stripHTML(content).slice(0,190)
   };
 }
 
@@ -484,7 +543,21 @@ function parseJSValue(source){
   let i=0;
 
   function whitespace(){
-    while(i<source.length&&/\s/.test(source[i]))i++;
+    while(i<source.length){
+      if(/\s/.test(source[i])){i++;continue;}
+      if(source[i]==="/"&&source[i+1]==="/"){
+        i+=2;
+        while(i<source.length&&source[i]!=="\n")i++;
+        continue;
+      }
+      if(source[i]==="/"&&source[i+1]==="*"){
+        i+=2;
+        while(i<source.length&&!(source[i]==="*"&&source[i+1]==="/"))i++;
+        i+=2;
+        continue;
+      }
+      break;
+    }
   }
 
   function parseString(){
@@ -617,16 +690,15 @@ function extractQuestions(post){
 /* Load Blogger posts */
 async function init(){
   updateStats();
-
   trackEvent("app_open");
 
   try{
     const data=await loadBloggerFeed();
     const entries=data.feed?.entry||[];
 
-    allPosts=entries.map(normalizePost);
+    allPosts=entries.map((entry, idx)=>normalizePost(entry, idx));
 
-    readingPosts=allPosts.filter(post=>
+    nonMcqPosts=allPosts.filter(post=>
       !post.labels.some(label=>label.toLowerCase()==="mcqs")
     );
 
@@ -636,20 +708,17 @@ async function init(){
       .filter(post=>post.questions.length>0);
 
     renderReadingCategories();
-    renderArticles();
+    renderReadingByCategories();
+
+    renderNonMcqCategories();
+    renderNonMcqByCategories();
+
     renderMcqCategories();
     renderLessons();
 
     const total=mcqPosts.reduce((sum,p)=>sum+p.questions.length,0);
-
-    console.log("Sudan Med Hub connected:",{
-      articles:readingPosts.length,
-      mcqArticles:mcqPosts.length,
-      questions:total
-    });
-
     trackEvent("content_loaded",{
-      article_count:readingPosts.length,
+      article_count:nonMcqPosts.length,
       mcq_article_count:mcqPosts.length,
       available_questions:total
     });
@@ -657,17 +726,15 @@ async function init(){
   }catch(error){
     console.error("Blogger loading error:",error);
 
-    document.getElementById("articlesList").innerHTML=
-      '<div class="error">Unable to load articles. Please check your internet connection and try again.</div>';
-
-    document.getElementById("mcqList").innerHTML=
-      '<div class="error">Unable to connect to Blogger. Please refresh the page.</div>';
-
+    const errHtml='<div class="error">Unable to connect to Blogger. Please check your connection and refresh.</div>';
+    document.getElementById("readingGroups").innerHTML=errHtml;
+    document.getElementById("nonMcqGroups").innerHTML=errHtml;
+    document.getElementById("mcqList").innerHTML=errHtml;
     trackEvent("content_load_error");
   }
 }
 
-/* Categories */
+/* Categories helper */
 function availableCategories(posts){
   const found=new Set();
   posts.forEach(post=>post.labels.forEach(label=>{
@@ -682,7 +749,6 @@ function availableCategories(posts){
 function renderCategoryButtons(containerId,posts,selected,onSelect){
   const container=document.getElementById(containerId);
   const categories=availableCategories(posts);
-
   container.innerHTML="";
 
   const allButton=document.createElement("button");
@@ -700,15 +766,238 @@ function renderCategoryButtons(containerId,posts,selected,onSelect){
   });
 }
 
+/* ==========================================
+   READING TAB: Each category + its articles
+   "Read more" opens Blogger
+========================================== */
 function renderReadingCategories(){
-  renderCategoryButtons("readCategories",readingPosts,selectedReadCategory,category=>{
+  renderCategoryButtons("readCategories",nonMcqPosts,selectedReadCategory,category=>{
     selectedReadCategory=category;
     renderReadingCategories();
-    renderArticles();
+    renderReadingByCategories();
     trackEvent("category_select",{section_name:"read",category_name:category});
   });
 }
 
+function renderReadingByCategories(){
+  const container=document.getElementById("readingGroups");
+  container.innerHTML="";
+
+  const categories=availableCategories(nonMcqPosts);
+  const targetCategories=selectedReadCategory==="All"
+    ? (categories.length ? categories : ["General"])
+    : [selectedReadCategory];
+
+  let renderedAny=false;
+
+  targetCategories.forEach(cat=>{
+    const catPosts=nonMcqPosts.filter(p=>
+      cat==="General" ? p.labels.length===0 : p.labels.includes(cat)
+    );
+    if(!catPosts.length)return;
+    renderedAny=true;
+
+    const group=document.createElement("div");
+    group.className="category-group";
+
+    const header=document.createElement("div");
+    header.className="category-header";
+
+    const title=document.createElement("div");
+    title.className="category-title";
+    title.textContent="📂 "+cat;
+
+    const count=document.createElement("span");
+    count.className="category-count";
+    count.textContent=`${catPosts.length} ${catPosts.length===1?"article":"articles"}`;
+
+    header.append(title,count);
+    group.appendChild(header);
+
+    catPosts.forEach(post=>{
+      const card=document.createElement("div");
+      card.className="article-card";
+      card.style.cursor="default";
+
+      const pTitle=document.createElement("div");
+      pTitle.className="article-title";
+      pTitle.textContent=post.title;
+
+      const meta=document.createElement("div");
+      meta.className="article-meta";
+      meta.textContent=formatDate(post.date);
+
+      const desc=document.createElement("div");
+      desc.className="article-desc";
+      desc.textContent=post.excerpt||"Open this article on Blogger to read the full post.";
+
+      const footerRow=document.createElement("div");
+      footerRow.style.marginTop="12px";
+      footerRow.style.display="flex";
+      footerRow.style.justifyContent="space-between";
+      footerRow.style.alignItems="center";
+      footerRow.style.gap="8px";
+      footerRow.style.flexWrap="wrap";
+
+      const tags=document.createElement("div");
+      post.labels.filter(x=>x.toLowerCase()!=="mcqs").forEach(label=>{
+        const tag=document.createElement("span");
+        tag.className="tag";
+        tag.textContent=label;
+        tags.appendChild(tag);
+      });
+
+      const readMoreBtn=document.createElement("a");
+      readMoreBtn.className="blue-btn";
+      readMoreBtn.href=post.url;
+      readMoreBtn.target="_blank";
+      readMoreBtn.rel="noopener";
+      readMoreBtn.textContent="Read more on Blogger ↗";
+      readMoreBtn.onclick=()=>trackEvent("article_read_more_blogger",{
+        article_title:post.title,
+        category:cat
+      });
+
+      footerRow.append(tags,readMoreBtn);
+      card.append(pTitle,meta,desc,footerRow);
+      group.appendChild(card);
+    });
+
+    container.appendChild(group);
+  });
+
+  if(!renderedAny){
+    container.innerHTML='<div class="empty">📚 No articles found in this category yet.</div>';
+  }
+}
+
+/* ==========================================
+   NON-MCQ TOPICS TAB: Fixed inside app
+   (No redirect to Blogger)
+========================================== */
+function renderNonMcqCategories(){
+  renderCategoryButtons("nonMcqCategories",nonMcqPosts,selectedNonMcqCategory,category=>{
+    selectedNonMcqCategory=category;
+    closeFixedArticle();
+    renderNonMcqCategories();
+    renderNonMcqByCategories();
+    trackEvent("category_select",{section_name:"topics_hub",category_name:category});
+  });
+}
+
+function renderNonMcqByCategories(){
+  const container=document.getElementById("nonMcqGroups");
+  container.style.display="block";
+  container.innerHTML="";
+
+  const categories=availableCategories(nonMcqPosts);
+  const targetCategories=selectedNonMcqCategory==="All"
+    ? (categories.length ? categories : ["General"])
+    : [selectedNonMcqCategory];
+
+  let renderedAny=false;
+
+  targetCategories.forEach(cat=>{
+    const catPosts=nonMcqPosts.filter(p=>
+      cat==="General" ? p.labels.length===0 : p.labels.includes(cat)
+    );
+    if(!catPosts.length)return;
+    renderedAny=true;
+
+    const group=document.createElement("div");
+    group.className="category-group";
+
+    const header=document.createElement("div");
+    header.className="category-header";
+
+    const title=document.createElement("div");
+    title.className="category-title";
+    title.textContent="🩺 "+cat;
+
+    const count=document.createElement("span");
+    count.className="category-count";
+    count.textContent=`${catPosts.length} ${catPosts.length===1?"item":"items"}`;
+
+    header.append(title,count);
+    group.appendChild(header);
+
+    catPosts.forEach(post=>{
+      const card=document.createElement("div");
+      card.className="lesson-card";
+
+      const info=document.createElement("div");
+      info.className="lesson-info";
+
+      const h3=document.createElement("h3");
+      h3.textContent=post.title;
+
+      const p=document.createElement("p");
+      p.textContent=post.excerpt||"Read this clinical note right here in Duolingo view.";
+
+      info.append(h3,p);
+
+      const icon=document.createElement("div");
+      icon.className="lesson-icon";
+      icon.textContent="📘";
+
+      const openBtn=document.createElement("button");
+      openBtn.className="primary";
+      openBtn.textContent="Open";
+      openBtn.onclick=()=>openFixedArticle(post,cat);
+
+      card.append(info,icon,openBtn);
+      group.appendChild(card);
+    });
+
+    container.appendChild(group);
+  });
+
+  if(!renderedAny){
+    container.innerHTML='<div class="empty">🧩 No non-MCQ items found in this category yet.</div>';
+  }
+}
+
+function openFixedArticle(post, cat){
+  document.getElementById("nonMcqGroups").style.display="none";
+  document.getElementById("nonMcqCategories").style.display="none";
+
+  const view=document.getElementById("fixedArticleView");
+  view.style.display="block";
+
+  const safeBody=sanitizeArticleHTML(post.content)||`<p>${escapeHTML(post.excerpt)}</p>`;
+
+  view.innerHTML=`
+    <div class="reader-top">
+      <button class="secondary" onclick="closeFixedArticle()">← Back to Sections</button>
+      <span class="topic-label" style="margin:0">${escapeHTML(cat||"Section")}</span>
+    </div>
+    <div class="reader-card">
+      <div class="article-meta">${escapeHTML(formatDate(post.date))} · Stay in App Mode</div>
+      <h2 class="reader-title">${escapeHTML(post.title)}</h2>
+      <div class="reader-body">${safeBody}</div>
+      <div class="reader-footer">
+        <button class="secondary" onclick="closeFixedArticle()">← Back to All Sections</button>
+      </div>
+    </div>
+  `;
+
+  trackEvent("fixed_topic_opened",{
+    article_title:post.title,
+    category:cat||"General"
+  });
+}
+
+function closeFixedArticle(){
+  const view=document.getElementById("fixedArticleView");
+  view.style.display="none";
+  view.innerHTML="";
+  document.getElementById("nonMcqCategories").style.display="flex";
+  document.getElementById("nonMcqGroups").style.display="block";
+}
+
+/* ==========================================
+   MCQ LESSONS & ENHANCED QUIZ
+========================================== */
 function renderMcqCategories(){
   renderCategoryButtons("mcqCategories",mcqPosts,selectedMcqCategory,category=>{
     selectedMcqCategory=category;
@@ -718,60 +1007,6 @@ function renderMcqCategories(){
   });
 }
 
-/* Reading library */
-function renderArticles(){
-  const container=document.getElementById("articlesList");
-
-  const posts=readingPosts.filter(post=>
-    selectedReadCategory==="All"||post.labels.includes(selectedReadCategory)
-  );
-
-  if(!posts.length){
-    container.innerHTML='<div class="empty">📚 No articles found in this category yet.</div>';
-    return;
-  }
-
-  container.innerHTML="";
-
-  posts.forEach(post=>{
-    const card=document.createElement("article");
-    card.className="article-card";
-
-    const title=document.createElement("div");
-    title.className="article-title";
-    title.textContent=post.title;
-
-    const meta=document.createElement("div");
-    meta.className="article-meta";
-    meta.textContent=formatDate(post.date);
-
-    const desc=document.createElement("div");
-    desc.className="article-desc";
-    desc.textContent=post.excerpt||"Open this article to read more.";
-
-    const tags=document.createElement("div");
-    post.labels.filter(x=>x.toLowerCase()!=="mcqs").forEach(label=>{
-      const tag=document.createElement("span");
-      tag.className="tag";
-      tag.textContent=label;
-      tags.appendChild(tag);
-    });
-
-    card.append(title,meta,desc,tags);
-
-    card.onclick=()=>{
-      trackEvent("article_opened",{
-        article_title:post.title,
-        article_category:post.labels.join(",")
-      });
-      window.open(post.url,"_blank","noopener");
-    };
-
-    container.appendChild(card);
-  });
-}
-
-/* MCQ lessons */
 function renderLessons(){
   const container=document.getElementById("mcqList");
   container.style.display="block";
@@ -817,27 +1052,66 @@ function renderLessons(){
   });
 }
 
-/* Quiz */
+function shuffleArray(arr){
+  const copy=arr.slice();
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function prepareQuestions(rawQuestions){
+  return rawQuestions.map(item=>{
+    if(!shuffleEnabled)return item;
+    const indexed=item.o.map((opt, idx)=>({opt, isCorrect: idx===item.a}));
+    const mixed=shuffleArray(indexed);
+    return {
+      ...item,
+      o: mixed.map(x=>x.opt),
+      a: mixed.findIndex(x=>x.isCorrect)
+    };
+  });
+}
+
+function toggleShuffle(){
+  shuffleEnabled=!shuffleEnabled;
+  const btn=document.getElementById("shuffleBtn");
+  btn.textContent=shuffleEnabled?"🔀 Shuffle: ON":"🔀 Shuffle: OFF";
+  btn.classList.toggle("active-toggle",shuffleEnabled);
+
+  if(activeLessonPost && document.getElementById("quizArea").style.display!=="none"){
+    startLesson(activeLessonPost);
+  }
+}
+
 function startLesson(post){
-  currentQuestions=post.questions;
+  activeLessonPost=post;
+  const baseList=shuffleEnabled?shuffleArray(post.questions):post.questions;
+  currentQuestions=prepareQuestions(baseList);
   currentQuestionIndex=0;
   currentCorrect=0;
+  sessionStreak=0;
   currentLessonTitle=post.title;
 
   trackEvent("lesson_started",{
     lesson_title:post.title,
-    question_count:post.questions.length
+    question_count:currentQuestions.length,
+    shuffled:shuffleEnabled
   });
 
   document.getElementById("mcqList").style.display="none";
+  document.getElementById("mcqCategories").style.display="none";
   document.getElementById("quizArea").style.display="block";
 
+  restoreQuizCard();
   showQuestion();
   getAudio();
 }
 
 function backToLessons(){
   document.getElementById("quizArea").style.display="none";
+  document.getElementById("mcqCategories").style.display="flex";
   document.getElementById("mcqList").style.display="block";
 }
 
@@ -854,6 +1128,7 @@ function showQuestion(){
     `${currentQuestionIndex+1}/${total}`;
 
   document.getElementById("questionTopic").textContent=q.topic;
+  document.getElementById("sessionStreak").textContent=`⚡ Session: ${sessionStreak}`;
   document.getElementById("questionText").textContent=q.q;
 
   const optionsArea=document.getElementById("optionsArea");
@@ -913,6 +1188,7 @@ function chooseAnswer(selected){
 
   if(isCorrect){
     currentCorrect++;
+    sessionStreak++;
     progress.correct++;
     progress.xp+=10;
     progress.streak++;
@@ -929,6 +1205,7 @@ function chooseAnswer(selected){
     vibrate([40,40,70]);
     createEmojiBurst("🎉");
   }else{
+    sessionStreak=0;
     progress.streak=0;
 
     title.textContent=randomItem([
@@ -942,6 +1219,8 @@ function chooseAnswer(selected){
     vibrate([100]);
     createEmojiBurst("💪");
   }
+
+  document.getElementById("sessionStreak").textContent=`⚡ Session: ${sessionStreak}`;
 
   pearl.innerHTML="";
 
@@ -1012,7 +1291,7 @@ function showResults(){
 
   playCompleteSound();
 
-  const card=document.querySelector("#quizArea .quiz-card");
+  const card=document.getElementById("quizCardBox");
   card.innerHTML=`
     <div class="result">
       <div class="result-emoji">${emoji}</div>
@@ -1031,9 +1310,12 @@ function showResults(){
 }
 
 function restoreQuizCard(){
-  const card=document.querySelector("#quizArea .quiz-card");
+  const card=document.getElementById("quizCardBox");
   card.innerHTML=`
-    <div class="topic-label" id="questionTopic"></div>
+    <div class="quiz-meta-bar">
+      <div class="topic-label" id="questionTopic">Topic</div>
+      <div class="mini-streak" id="sessionStreak">⚡ Session: 0</div>
+    </div>
     <div class="question" id="questionText"></div>
     <div id="optionsArea"></div>
     <div class="feedback" id="feedback">
@@ -1048,10 +1330,8 @@ function restoreQuizCard(){
 }
 
 function restartLesson(){
-  const post=mcqPosts.find(p=>p.title===currentLessonTitle);
-  if(post){
-    restoreQuizCard();
-    startLesson(post);
+  if(activeLessonPost){
+    startLesson(activeLessonPost);
   }
 }
 
@@ -1059,6 +1339,22 @@ function finishLesson(){
   restoreQuizCard();
   backToLessons();
 }
+
+/* Keyboard shortcuts for MCQs */
+document.addEventListener("keydown", e=>{
+  const quizVisible=document.getElementById("quizArea")?.style.display!=="none";
+  if(!quizVisible)return;
+
+  const key=e.key.toUpperCase();
+  const map={"A":0,"B":1,"C":2,"D":3,"E":4,"F":5};
+
+  if(!currentAnswered && Object.prototype.hasOwnProperty.call(map,key)){
+    const buttons=[...document.querySelectorAll(".option")];
+    if(buttons[map[key]])buttons[map[key]].click();
+  }else if(currentAnswered && e.key==="Enter"){
+    document.getElementById("nextButton")?.click();
+  }
+});
 
 function randomItem(items){
   return items[Math.floor(Math.random()*items.length)];
@@ -1080,7 +1376,6 @@ function formatDate(date){
   });
 }
 
-/* Emoji celebration */
 function createEmojiBurst(emoji){
   const symbols=[emoji,"✨","⭐","💚"];
 
@@ -1105,7 +1400,6 @@ function createEmojiBurst(emoji){
   }
 }
 
-/* Start app */
 init();
 </script>
 </body>
