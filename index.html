@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f9fc">
+<meta name="theme-color" content="#58cc02">
 <meta name="description" content="Sudan Med Hub - Free medical education platform for Sudanese medical students and healthcare professionals. MCQs, clinical guides, and high-yield medical resources.">
 <title>Sudan Med Hub | Medical Learning & MCQs</title>
+
+<!-- PWA Manifest & Icons -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQJ16K7E2K"></script>
@@ -223,12 +228,12 @@ footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
   <div id="fixedArticleView" style="display:none"></div>
 </section>
 
-<!-- TAB 3: READING (Each Blogger category side-by-side with its posts; Read More opens Blogger) -->
+<!-- TAB 3: READING (All Blogger Categories & Posts; Read More opens Blogger) -->
 <section class="panel" id="read">
-  <div class="section-title">Reading Library by Category 📖</div>
-  <p class="section-sub">Each blog category is listed with its articles below. Click <strong>Read more</strong> to view the full post on Blogger.</p>
+  <div class="section-title">All Blog Sections & Articles 📖</div>
+  <p class="section-sub">Every section from Blogger is listed with its articles below. Click <strong>Read more</strong> to view the full post on Blogger.</p>
   <div id="readCategories" class="category-list"></div>
-  <div id="readingGroups"><div class="loading">Loading reading categories... ⏳</div></div>
+  <div id="readingGroups"><div class="loading">Loading all blog sections... ⏳</div></div>
 </section>
 
 <!-- TAB 4: PROGRESS -->
@@ -291,6 +296,17 @@ const state = {
 };
 
 /* ==========================================
+   REGISTER SERVICE WORKER (PWA)
+========================================== */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("ServiceWorker registration skipped:", err);
+    });
+  });
+}
+
+/* ==========================================
    ANALYTICS & STORAGE
 ========================================== */
 function trackEvent(eventName, parameters = {}) {
@@ -342,7 +358,8 @@ function updateStats() {
   const level = Math.floor(p.xp / 500) + 1;
   const currentLevelXP = p.xp % 500;
   document.getElementById("levelText").textContent = `${levelName(level)} · Level ${level}`;
-  document.getElementById("levelProgress").style.width = `${(currentLevelXP / 500) * 100}\%`; document.getElementById("levelHint").textContent = `${500 - currentLevelXP} XP until your next level.`;
+  document.getElementById("levelProgress").style.width = `${(currentLevelXP / 500) * 100}%`;
+  document.getElementById("levelHint").textContent = `${500 - currentLevelXP} XP until your next level.`;
 }
 
 function levelName(level) {
@@ -432,11 +449,11 @@ function vibrate(pattern) {
 }
 
 /* ==========================================
-   BLOGGER JSONP LOADER & SAFE URLS
+   BLOGGER JSONP PAGINATED LOADER (ALL POSTS & SECTIONS)
 ========================================== */
-function loadBloggerFeed() {
+function fetchFeedPage(startIndex = 1, maxResults = 150) {
   return new Promise((resolve, reject) => {
-    const callback = "smhCallback_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const callback = "smhCallback_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
     const script = document.createElement("script");
     const timeout = setTimeout(() => {
       cleanup();
@@ -459,9 +476,29 @@ function loadBloggerFeed() {
       reject(new Error("Could not connect to Blogger"));
     };
 
-    script.src = `${FEED_URL}?alt=json-in-script&max-results=150&callback=${callback}`;
+    script.src = `${FEED_URL}?alt=json-in-script&start-index=${startIndex}&max-results=${maxResults}&callback=${callback}`;
     document.body.appendChild(script);
   });
+}
+
+async function loadAllBloggerPosts() {
+  const pageSize = 150;
+  let startIndex = 1;
+  let collectedEntries = [];
+
+  while (true) {
+    const data = await fetchFeedPage(startIndex, pageSize);
+    const entries = data.feed?.entry || [];
+    collectedEntries = collectedEntries.concat(entries);
+
+    const totalResults = Number(data.feed?.openSearch$totalResults?.$t || entries.length);
+    if (entries.length < pageSize || collectedEntries.length >= totalResults) {
+      break;
+    }
+    startIndex += pageSize;
+  }
+
+  return collectedEntries;
 }
 
 function getSafePostUrl(entry) {
@@ -675,8 +712,7 @@ async function init() {
   trackEvent("app_open");
 
   try {
-    const data = await loadBloggerFeed();
-    const entries = data.feed?.entry || [];
+    const entries = await loadAllBloggerPosts();
     state.allPosts = entries.map((entry, idx) => normalizePost(entry, idx));
 
     state.nonMcqPosts = state.allPosts.filter(post =>
@@ -710,7 +746,7 @@ function availableCategories(posts) {
     if (label.toLowerCase() !== "mcqs") found.add(label);
   }));
   const ordered = CONFIG.CATEGORY_ORDER.filter(x => found.has(x));
-  const extra = [...found].filter(x => !CONFIG.CATEGORY_ORDER.includes(x));
+  const extra = [...found].filter(x => !CONFIG.CATEGORY_ORDER.includes(x)).sort();
   return ordered.concat(extra);
 }
 
@@ -735,7 +771,7 @@ function renderCategoryButtons(containerId, posts, selected, onSelect) {
 }
 
 /* ==========================================
-   READING LIBRARY (Grouped by Category + Read More on Blogger)
+   READING LIBRARY (All Blogger Sections & Posts + Read More on Blogger)
 ========================================== */
 function renderReadingCategories() {
   renderCategoryButtons("readCategories", state.nonMcqPosts, state.selectedReadCategory, category => {
@@ -750,15 +786,18 @@ function renderReadingByCategories() {
   container.innerHTML = "";
 
   const categories = availableCategories(state.nonMcqPosts);
+  const hasUncategorized = state.nonMcqPosts.some(p => p.labels.length === 0);
+  const fullCategoryList = hasUncategorized ? categories.concat(["Uncategorized"]) : categories;
+
   const targetCategories = state.selectedReadCategory === "All"
-    ? (categories.length ? categories : ["General"])
+    ? fullCategoryList
     : [state.selectedReadCategory];
 
   let renderedAny = false;
 
   targetCategories.forEach(cat => {
     const catPosts = state.nonMcqPosts.filter(p =>
-      cat === "General" ? p.labels.length === 0 : p.labels.includes(cat)
+      cat === "Uncategorized" ? p.labels.length === 0 : p.labels.includes(cat)
     );
     if (!catPosts.length) return;
     renderedAny = true;
@@ -827,7 +866,7 @@ function renderReadingByCategories() {
   });
 
   if (!renderedAny) {
-    container.innerHTML = '<div class="empty">📚 No articles found in this category yet.</div>';
+    container.innerHTML = '<div class="empty">📚 No articles found in this section yet.</div>';
   }
 }
 
@@ -849,15 +888,18 @@ function renderNonMcqByCategories() {
   container.innerHTML = "";
 
   const categories = availableCategories(state.nonMcqPosts);
+  const hasUncategorized = state.nonMcqPosts.some(p => p.labels.length === 0);
+  const fullCategoryList = hasUncategorized ? categories.concat(["Uncategorized"]) : categories;
+
   const targetCategories = state.selectedNonMcqCategory === "All"
-    ? (categories.length ? categories : ["General"])
+    ? fullCategoryList
     : [state.selectedNonMcqCategory];
 
   let renderedAny = false;
 
   targetCategories.forEach(cat => {
     const catPosts = state.nonMcqPosts.filter(p =>
-      cat === "General" ? p.labels.length === 0 : p.labels.includes(cat)
+      cat === "Uncategorized" ? p.labels.length === 0 : p.labels.includes(cat)
     );
     if (!catPosts.length) return;
     renderedAny = true;
@@ -1152,4 +1194,143 @@ function chooseAnswer(selected) {
     createEmojiBurst("🎉");
   } else {
     state.sessionStreak = 0;
-    state.progress.streak = 
+    state.progress.streak = 0;
+    title.textContent = randomItem(["😅 Not quite!", "💪 Keep trying!", "🤓 Good attempt!"]);
+    explanation.textContent = `The correct answer is: ${q.o[q.a]}.`;
+    playWrongSound();
+    vibrate([100]);
+    createEmojiBurst("💪");
+  }
+
+  document.getElementById("sessionStreak").textContent = `⚡ Session: ${state.sessionStreak}`;
+  pearl.innerHTML = "";
+
+  const expTitle = document.createElement("strong");
+  expTitle.textContent = "Explanation: ";
+  pearl.append(expTitle, document.createTextNode(q.e || "Review this question and its correct answer."));
+
+  if (q.p) {
+    const pearlBox = document.createElement("p");
+    pearlBox.style.margin = "10px 0 0";
+    const label = document.createElement("strong");
+    label.textContent = "💡 Clinical Pearl: ";
+    pearlBox.append(label, document.createTextNode(q.p));
+    pearl.appendChild(pearlBox);
+  }
+
+  document.getElementById("nextButton").textContent =
+    state.currentQuestionIndex === state.currentQuestions.length - 1 ? "See Results 🏆" : "Continue ➜";
+  document.getElementById("nextWrap").style.display = "block";
+  saveProgress();
+}
+
+function nextQuestion() {
+  if (!state.currentAnswered) return;
+  if (state.currentQuestionIndex < state.currentQuestions.length - 1) {
+    state.currentQuestionIndex++;
+    showQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  const total = state.currentQuestions.length;
+  document.getElementById("quizProgress").style.width = "100%";
+  document.getElementById("quizCount").textContent = `${total}/${total}`;
+
+  const percentage = Math.round((state.currentCorrect / total) * 100);
+  let emoji = "💪", message = "Keep practicing. Every attempt makes you stronger!";
+  if (percentage >= 90) { emoji = "🏆"; message = "Outstanding performance! Clinical excellence!"; }
+  else if (percentage >= 70) { emoji = "🥳"; message = "Great work! Your clinical knowledge is growing!"; }
+  else if (percentage >= 50) { emoji = "😊"; message = "Good effort! Review the pearls and try again."; }
+
+  playCompleteSound();
+
+  const card = document.getElementById("quizCardBox");
+  card.innerHTML = `
+    <div class="result">
+      <div class="result-emoji">${emoji}</div>
+      <h2>Lesson completed!</h2>
+      <p>${escapeHTML(state.currentLessonTitle)}</p>
+      <div class="result-score">
+        <div style="font-size:25px">${state.currentCorrect}/${total}</div>
+        <div>${percentage}% correct</div>
+        <div style="margin-top:8px;color:#398b00">⚡ +${state.currentCorrect * 10} XP earned</div>
+      </div>
+      <p>${message}</p>
+      <button class="primary full" onclick="restartLesson()">🔄 Try Again</button>
+      <button class="secondary full" style="margin-top:12px" onclick="finishLesson()">Choose Another Lesson</button>
+    </div>
+  `;
+}
+
+function restartLesson() {
+  if (state.activeLessonPost) startLesson(state.activeLessonPost);
+}
+
+function finishLesson() {
+  restoreQuizCard();
+  backToLessons();
+}
+
+/* Keyboard Shortcuts */
+document.addEventListener("keydown", e => {
+  const quizVisible = document.getElementById("quizArea")?.style.display !== "none";
+  if (!quizVisible) return;
+
+  const key = e.key.toUpperCase();
+  const map = { A: 0, B: 1, C: 2, D: 3, E: 4, F: 5 };
+  if (!state.currentAnswered && Object.prototype.hasOwnProperty.call(map, key)) {
+    const buttons = [...document.querySelectorAll(".option")];
+    if (buttons[map[key]]) buttons[map[key]].click();
+  } else if (state.currentAnswered && e.key === "Enter") {
+    document.getElementById("nextButton")?.click();
+  }
+});
+
+/* Helpers */
+function randomItem(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  }[char]));
+}
+
+function formatDate(date) {
+  if (!date) return "Sudan Med Hub";
+  const d = new Date(date);
+  return Number.isNaN(d.getTime())
+    ? "Sudan Med Hub"
+    : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+}
+
+function createEmojiBurst(emoji) {
+  const symbols = [emoji, "✨", "⭐", "💚"];
+  for (let i = 0; i < 7; i++) {
+    const item = document.createElement("div");
+    item.textContent = randomItem(symbols);
+    item.style.position = "fixed";
+    item.style.left = `${15 + Math.random() * 70}%`;
+    item.style.top = `${35 + Math.random() * 35}%`;
+    item.style.fontSize = `${20 + Math.random() * 15}px`;
+    item.style.pointerEvents = "none";
+    item.style.zIndex = "9999";
+    item.style.transition = "all 1s ease";
+    document.body.appendChild(item);
+
+    requestAnimationFrame(() => {
+      item.style.transform = `translateY(-${70 + Math.random() * 100}px) rotate(${Math.random() * 80 - 40}deg)`;
+      item.style.opacity = "0";
+    });
+    setTimeout(() => item.remove(), 1100);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
