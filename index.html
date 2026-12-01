@@ -3,191 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#58cc02">
-<meta name="description" content="Sudan Med Hub — Duolingo-style medical MCQs, clinical knowledge, and interactive learning.">
-<title>Sudan Med Hub — Learn Medicine</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<meta name="theme-color" content="#ffffff">
+<title>Sudan Med Hub</title>
 <link rel="stylesheet" href="styles.css">
-
-<!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQJ16K7E2K"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-PQJ16K7E2K', { send_page_view: true });
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PQJ16K7E2K');
 </script>
 </head>
-
 <body>
 
-<!-- ============ ONBOARDING ============ -->
-<div id="onboarding" class="onboarding">
-  <div class="onboarding-card">
-    <div class="onboarding-logo">🩺</div>
-    <h1>Welcome to Sudan Med Hub</h1>
-    <p>Learn medicine one question at a time — Duolingo style.</p>
-    <ul class="onboarding-list">
-      <li>🎯 <b>MCQs</b> تفاعلية بتصميم احترافي</li>
-      <li>🔥 <b>Streaks</b> و <b>XP</b> لحفظ تقدمك</li>
-      <li>📚 <b>مكتبة طبية</b> كاملة داخل التطبيق</li>
-      <li>🎮 <b>قلوب، مستويات، وشارات</b></li>
-    </ul>
-    <button class="primary full" onclick="finishOnboarding()">Let's Start 🚀</button>
-  </div>
-</div>
-
-<!-- ============ APP ============ -->
-<div class="app" id="appRoot">
-
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo">🩺</div>
-      <div>
-        <h1>Sudan Med Hub</h1>
-        <p>Learn medicine • One question at a time</p>
-      </div>
-    </div>
-    <div class="topbar-actions">
-      <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Theme">🌙</button>
-      <button class="icon-btn" id="soundToggle" onclick="toggleSound()" title="Sound">🔊</button>
-    </div>
+<!-- ================= الصفحة الرئيسية ================= -->
+<div id="homeScreen" class="screen active">
+  <header class="top-bar">
+    <div class="brain-logo">🧠</div>
+    <h1>HOME</h1>
   </header>
 
-  <div class="stats">
-    <div class="stat"><strong id="xpStat">0</strong><span>⚡ XP</span></div>
-    <div class="stat"><strong id="streakStat">0</strong><span>🔥 Streak</span></div>
-    <div class="stat"><strong id="heartsStat">5</strong><span>❤️ Hearts</span></div>
-    <div class="stat"><strong id="doneStat">0</strong><span>📚 Done</span></div>
+  <div class="categories-list" id="homeCategories">
+    <!-- سيتم تعبئتها بواسطة JavaScript -->
+    <div class="loading-text">جاري تحميل التصنيفات...</div>
   </div>
-
-  <!-- PANEL: LEARN -->
-  <section class="panel active" id="panel-learn">
-    <div class="hero">
-      <div class="hero-text">
-        <span class="hero-badge">🎯 Daily Practice</span>
-        <h2>Let's learn! 🚀</h2>
-        <p>اختر التخصص، ابدأ الجلسة، واكسب XP.</p>
-      </div>
-      <div class="hero-avatar" id="heroAvatar">🧑‍⚕️</div>
-    </div>
-
-    <div id="mcqCategories" class="chips"></div>
-    <div id="mcqList" class="lesson-list">
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-    </div>
-
-    <div id="quizArea" style="display:none">
-      <div class="quiz-header">
-        <button class="icon-btn" onclick="backToLessons()">←</button>
-        <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
-        <div class="hearts-mini" id="quizHearts">❤️❤️❤️❤️❤️</div>
-      </div>
-
-      <div class="quiz-card">
-        <div class="quiz-bar">
-          <span class="topic-label" id="questionTopic">Topic</span>
-          <span class="quiz-count" id="quizCount">1 / 10</span>
-        </div>
-        <div class="question" id="questionText"></div>
-        <div id="optionsArea"></div>
-        <div class="feedback" id="feedback">
-          <h3 id="feedbackTitle"></h3>
-          <p id="feedbackText"></p>
-          <div class="pearl" id="pearlText"></div>
-        </div>
-        <div class="next-wrap" id="nextWrap" style="display:none">
-          <button class="primary full" id="nextButton">Continue ➜</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PANEL: SECTIONS -->
-  <section class="panel" id="panel-sections">
-    <div class="hero">
-      <div class="hero-text">
-        <span class="hero-badge">🧩 Fixed Sections</span>
-        <h2>الأقسام الثابتة</h2>
-        <p>تُعرض داخل التطبيق بدون فتح Blogger.</p>
-      </div>
-    </div>
-    <div id="sectionCategories" class="chips"></div>
-    <div id="sectionGroups"></div>
-    <div id="fixedArticleBox" style="display:none"></div>
-  </section>
-
-  <!-- PANEL: READ -->
-  <section class="panel" id="panel-read">
-    <div class="hero">
-      <div class="hero-text">
-        <span class="hero-badge">📖 Library</span>
-        <h2>Medical Library</h2>
-        <p>كل المقالات والتصنيفات في مكان واحد.</p>
-      </div>
-    </div>
-    <div id="readCategories" class="chips"></div>
-    <div id="articlesList" class="lesson-list"></div>
-  </section>
-
-  <!-- PANEL: PROGRESS -->
-  <section class="panel" id="panel-progress">
-    <div class="hero">
-      <div class="hero-text">
-        <span class="hero-badge">🏆 Achievements</span>
-        <h2>Your Progress</h2>
-        <p>كل سؤال يقرّبك خطوة.</p>
-      </div>
-    </div>
-
-    <div class="progress-card">
-      <h3>📊 Learning Stats</h3>
-      <div class="progress-row"><span>Total XP</span><strong id="xpValue">0</strong></div>
-      <div class="progress-row"><span>Questions Completed</span><strong id="doneValue">0</strong></div>
-      <div class="progress-row"><span>Correct Answers</span><strong id="correctValue">0</strong></div>
-      <div class="progress-row"><span>Accuracy</span><strong id="accuracyValue">0%</strong></div>
-      <div class="progress-row"><span>Current Streak</span><strong id="streakValue">0 🔥</strong></div>
-      <div class="progress-row"><span>Best Streak</span><strong id="bestStreakValue">0</strong></div>
-    </div>
-
-    <div class="progress-card">
-      <h3>🎖️ Level</h3>
-      <div id="levelText">Medical Learner</div>
-      <div class="progress-track" style="margin-top:12px">
-        <div class="progress-fill" id="levelProgress"></div>
-      </div>
-      <p class="notice" id="levelHint"></p>
-    </div>
-
-    <div class="progress-card">
-      <h3>📅 This Week</h3>
-      <div class="week-chart" id="weekChart"></div>
-    </div>
-
-    <div class="progress-card">
-      <h3>🏅 Badges</h3>
-      <div class="badges" id="badgesBox"></div>
-    </div>
-
-    <button class="secondary full" style="margin-top:14px" onclick="resetProgress()">🗑️ Reset Progress</button>
-    <p class="notice">يُحفظ تقدمك على هذا الجهاز فقط.</p>
-  </section>
-
-  <div style="height:100px"></div>
 </div>
 
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="learn" onclick="showTab('learn')"><span>🎮</span><small>Learn</small></button>
-  <button class="nav-btn" data-tab="sections" onclick="showTab('sections')"><span>🧩</span><small>Sections</small></button>
-  <button class="nav-btn" data-tab="read" onclick="showTab('read')"><span>📖</span><small>Read</small></button>
-  <button class="nav-btn" data-tab="progress" onclick="showTab('progress')"><span>🏆</span><small>Progress</small></button>
-</nav>
+<!-- ================= شاشة مقالات التصنيف ================= -->
+<div id="articlesScreen" class="screen">
+  <header class="top-bar">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <h1 id="categoryTitle">MCQs</h1>
+  </header>
+  <div class="articles-list" id="articlesList">
+    <!-- سيتم تعبئتها بواسطة JavaScript -->
+  </div>
+</div>
 
-<footer class="footer">Sudan Med Hub · Made with ❤️ for medical students</footer>
+<!-- ================= شاشة اللعب (Duolingo Style) ================= -->
+<div id="quizScreen" class="screen dark-theme">
+  <header class="quiz-header">
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="quizProgress"></div>
+    </div>
+    <button class="close-btn" onclick="exitQuiz()">✖</button>
+  </header>
+
+  <div class="quiz-content">
+    <h2 class="quiz-question" id="questionText">جاري تحميل السؤال...</h2>
+    
+    <div class="quiz-options" id="optionsContainer">
+      <!-- سيتم تعبئتها بواسطة JavaScript -->
+    </div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
