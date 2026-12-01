@@ -4,8 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#ffffff">
+<meta name="description" content="Sudan Med Hub - Medical MCQs">
 <title>Sudan Med Hub</title>
+
+<!-- ربط ملفات التصميم والتطبيق -->
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQJ16K7E2K"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -13,7 +20,6 @@
   gtag('js', new Date());
   gtag('config', 'G-PQJ16K7E2K');
 </script>
-  <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -37,7 +43,7 @@
   <div class="articles-list" id="articlesList"></div>
 </div>
 
-<!-- ================= شاشة اللعب (Duolingo Dark Mode) ================= -->
+<!-- ================= شاشة اللعب ================= -->
 <div id="quizScreen" class="screen dark-theme">
   <header class="quiz-header">
     <div class="progress-bar-container">
@@ -53,13 +59,56 @@
   </div>
 </div>
 
+<!-- سكريبت التطبيق (يجب أن يكون app.js موجود في نفس المجلد) -->
 <script src="app.js"></script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js')
-      .then(() => console.log('SW Registered'))
-      .catch(err => console.log('SW Error', err));
-  }
-  </script>
+
+<!-- سكريبت الـ Manifest والـ Service Worker المدمج (لا يحتاج ملفات خارجية) -->
+<script>
+// 1. إنشاء Manifest برمجياً
+const manifest = {
+    "name": "Sudan Med Hub",
+    "short_name": "Med Hub",
+    "description": "Learn medicine one question at a time.",
+    "start_url": "/sudan-medical-education/index.html",
+    "display": "standalone",
+    "background_color": "#f7f9fc",
+    "theme_color": "#58cc02",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "/sudan-medical-education/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/sudan-medical-education/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+};
+
+const stringManifest = JSON.stringify(manifest);
+const blob = new Blob([stringManifest], {type: 'application/json'});
+const manifestURL = URL.createObjectURL(blob);
+document.querySelector('head').insertAdjacentHTML('beforeend', `<link rel="manifest" href="${manifestURL}">`);
+
+// 2. تسجيل Service Worker لتفعيل التثبيت
+if ('serviceWorker' in navigator) {
+    // سكريبت بسيط جداً لتفعيل التثبيت
+    const swCode = `
+        self.addEventListener('install', (e) => self.skipWaiting());
+        self.addEventListener('activate', (e) => self.clients.claim());
+        self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request)));
+    `;
+    const blobSW = new Blob([swCode], {type: 'application/javascript'});
+    const swURL = URL.createObjectURL(blobSW);
+    navigator.serviceWorker.register(swURL)
+        .then(() => console.log('✅ SW Registered Successfully'))
+        .catch(err => console.error('SW Error:', err));
+}
+</script>
 </body>
 </html>
