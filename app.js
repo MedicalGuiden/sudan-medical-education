@@ -79,83 +79,118 @@ function openCategory(cat) {
 }
 
 // ==========================================
-// 4. المحرك الذكي لاستخراج الأسئلة (Smart Parser)
+// 4. المحرك الخارق (Full Text Parser)
 // ==========================================
 function startQuizSession(post) {
     const contentHTML = post.content.$t;
     const parser = new DOMParser();
     const doc = parser.parseFromString(contentHTML, "text/html");
     
+    // نأخذ النص الكامل ونستبدل كل وسوم <br> و </p> بسطر جديد عشان نفصل الأسطر
+    let rawHTML = doc.body.innerHTML;
+    rawHTML = rawHTML.replace(/<br\s*[\/]?>/gi, '\n');
+    rawHTML = rawHTML.replace(/<\/p>/gi, '\n');
+    rawHTML = rawHTML.replace(/<\/h3>/gi, '\n');
+    
+    // إزالة كل وسوم HTML ليبقى النص فقط
+    let plainText = new DOMParser().parseFromString(rawHTML, "text/html").body.innerText;
+    
+    // تنظيف النص
+    plainText = plainText.replace(/\r/g, '');
+    
     currentQuestions = [];
     
-    // --- المحاولة الأولى: التنسيق الجديد (div.smh-question) ---
-    let questionBlocks = doc.querySelectorAll('.smh-question');
+    // تقسيم النص إلى بلوكات بناءً على "Question 1" أو "Question: 1" أو "سؤال 1"
+    const blocks = plainText.split(/(?:Question\s*\d+|سؤال\s*\d+)\s*/i);
     
-    if (questionBlocks.length > 0) {
-        questionBlocks.forEach(div => {
-            const pTags = div.querySelectorAll('p');
-            let qText = "";
-            let opts = [];
-            let correctIdx = 0;
+    // تجاهل الجزء الأول (المقدمة)
+    blocks.shift(); 
 
-            if(pTags.length >= 2) {
-                qText = pTags[0].innerText.trim();
-                // الخيارات غالباً في الفقرة الثانية مفصولة بـ <br>
-                const rawOptions = pTags[1].innerHTML.split('<br>');
-                opts = rawOptions.map(o => o.replace(/^[A-D]\.\s*/, '').replace(/<[^>]+>/g, '').trim());
-            }
-
-            const answerDiv = div.querySelector('.smh-answer');
-            if (answerDiv) {
-                const match = answerDiv.innerText.match(/Correct answer:\s*([A-D])/i);
-                if (match) correctIdx = match[1].toUpperCase().charCodeAt(0) - 65;
-            }
-
-            if (qText && opts.length > 1) {
-                currentQuestions.push({ question: qText, options: opts, correct: correctIdx });
-            }
-        });
-    }
-
-    // --- المحاولة الثانية: التنسيقات القديمة (نص عادي بدون كلاسات) ---
-    if (currentQuestions.length === 0) {
-        const rawText = doc.body.innerText;
-        // تقسيم النص بناءً على كلمة Question أو سؤال
-        const blocks = rawText.split(/(?:Question \d+|سؤال \d+)/i);
+    blocks.forEach((block, index) => {
+        const lines = block.split('\n').map(l => l.trim()).filter(l => l.length > 0);
         
-        blocks.forEach((block, index) => {
-            if (index === 0) return; // تجاهل النص قبل أول سؤال
+        let qText = "";
+        let opts = [];
+        let correctIdx = 0;
+        let parsingOptions = false;
+        let parsingAnswer = false;
+        let correctAnswerText = "";
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
             
-            const lines = block.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-            let qText = "";
-            let opts = [];
-            let correctIdx = 0;
-
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i];
-                // إذا وجدنا خيارات A. B. C. D.
-                if (line.match(/^[A-D]\./)) {
-                    opts.push(line.substring(2).trim());
-                } 
-                // إذا وجدنا الإجابة
-                else if (line.match(/Correct answer:/i) || line.match(/Answer:/i)) {
-                    const match = line.match(/([A-D])/i);
-                    if (match) correctIdx = match[1].toUpperCase().charCodeAt(0) - 65;
+            // هل هذا سطر إجابة؟
+            if (line.match(/(Correct answer|Answer|الإجابة الصحيحة|الجواب)\s*[:\-]/i)) {
+                parsingAnswer = true;
+                parsingOptions = false;
+                
+                // محاولة استخراج الحرف (A, B, C, D)
+                const match = line.match(/([A-D])[\.\s]/i);
+                if (match) {
+                    correctIdx = match[1].toUpperCase().charCodeAt(0) - 65;
+                } else {
+                    // لو مفيش حرف، خزن النص عشان نقارنه بالخيارات
+                    correctAnswerText = line.replace(/(Correct answer|Answer|الإجابة الصحيحة|الجواب)\s*[:\-]/i, '').trim();
                 }
-                // إذا لم نجد خيارات بعد، فهذا نص السؤال
-                else if (opts.length === 0) {
-                    qText += line + " ";
-                }
+                continue;
             }
 
-            if (qText && opts.length > 1) {
-                currentQuestions.push({ question: qText.trim(), options: opts, correct: correctIdx });
+            // هل هذا سطر خيارات؟ (يبدأ بـ A. أو A) أو a)
+            if (line.match(/^[A-D][\.\)\-]\s+/i)) {
+                parsingOptions = true;
+                // تقسيم السطر لو فيه أكثر من خيار في نفس السطر (مثال: A. نص B. نص)
+                const splitOptions = line.split(/(?=\b[A-D][\.\)\-]\s+)/i);
+                splitOptions.forEach(opt => {
+                    let cleanOpt = opt.replace(/^[A-D][\.\)\-]\s*/i, '').trim();
+                    if(cleanOpt) opts.push(cleanOpt);
+                });
+                continue;
             }
-        });
-    }
+
+            // لو ده سطر فيه إجابة مدموجة مع خيار أخير
+            if (line.includes("Correct answer:") || line.includes("Answer:")) {
+                const parts = line.split(/(?=Correct answer:|Answer:)/i);
+                let optionsPart = parts[0];
+                let answerPart = parts[1] || "";
+                
+                const splitOptions = optionsPart.split(/(?=\b[A-D][\.\)\-]\s+)/i);
+                splitOptions.forEach(opt => {
+                    let cleanOpt = opt.replace(/^[A-D][\.\)\-]\s*/i, '').trim();
+                    if(cleanOpt) opts.push(cleanOpt);
+                });
+
+                const match = answerPart.match(/([A-D])[\.\s]/i);
+                if (match) correctIdx = match[1].toUpperCase().charCodeAt(0) - 65;
+                else correctAnswerText = answerPart.replace(/Correct answer:|Answer:/i, '').trim();
+                
+                parsingAnswer = true;
+                continue;
+            }
+
+            // لو مش خيار ومش إجابة، يبقى ده نص السؤال (طالما لسه مفيش خيارات)
+            if (!parsingOptions && !parsingAnswer && !line.match(/^Show Answer/i)) {
+                qText += line + " ";
+            }
+        }
+
+        // لو ملقاش الحرف، يدور على نص الإجابة في الخيارات
+        if (correctAnswerText && opts.length > 0) {
+            const foundIdx = opts.findIndex(o => o.toLowerCase().includes(correctAnswerText.toLowerCase().substring(0, 10)));
+            if (foundIdx !== -1) correctIdx = foundIdx;
+        }
+
+        // لو السؤال والخيارات موجودين، ضيفه
+        if (qText.trim().length > 5 && opts.length >= 2) {
+            currentQuestions.push({ 
+                question: qText.trim(), 
+                options: opts, 
+                correct: correctIdx 
+            });
+        }
+    });
 
     if (currentQuestions.length === 0) {
-        alert("لم نتمكن من قراءة الأسئلة، يرجى التأكد من تنسيق المنشور.");
+        alert("لم نتمكن من قراءة الأسئلة، يرجى التأكد من التنسيق.");
         return;
     }
 
@@ -179,7 +214,7 @@ function loadQuestion() {
     
     optionsContainer.innerHTML = "";
     q.options.forEach((opt, index) => {
-        if(!opt) return; // تجاهل الخيارات الفارغة
+        if(!opt) return;
         const btn = document.createElement('button');
         btn.className = 'option-btn';
         btn.innerText = opt;
