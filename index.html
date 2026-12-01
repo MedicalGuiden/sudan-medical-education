@@ -22,25 +22,21 @@
     <div class="brain-logo">🧠</div>
     <h1>HOME</h1>
   </header>
-
   <div class="categories-list" id="homeCategories">
-    <!-- سيتم تعبئتها بواسطة JavaScript -->
     <div class="loading-text">جاري تحميل التصنيفات...</div>
   </div>
 </div>
 
 <!-- ================= شاشة مقالات التصنيف ================= -->
 <div id="articlesScreen" class="screen">
-  <header class="top-bar">
+  <header class="top-bar with-back">
     <button class="back-btn" onclick="goHome()">←</button>
     <h1 id="categoryTitle">MCQs</h1>
   </header>
-  <div class="articles-list" id="articlesList">
-    <!-- سيتم تعبئتها بواسطة JavaScript -->
-  </div>
+  <div class="articles-list" id="articlesList"></div>
 </div>
 
-<!-- ================= شاشة اللعب (Duolingo Style) ================= -->
+<!-- ================= شاشة اللعب (Duolingo Dark Mode) ================= -->
 <div id="quizScreen" class="screen dark-theme">
   <header class="quiz-header">
     <div class="progress-bar-container">
@@ -50,11 +46,9 @@
   </header>
 
   <div class="quiz-content">
+    <div class="quiz-counter" id="quizCounter">1 / 30</div>
     <h2 class="quiz-question" id="questionText">جاري تحميل السؤال...</h2>
-    
-    <div class="quiz-options" id="optionsContainer">
-      <!-- سيتم تعبئتها بواسطة JavaScript -->
-    </div>
+    <div class="quiz-options" id="optionsContainer"></div>
   </div>
 </div>
 
