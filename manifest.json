@@ -1,24 +1,36 @@
 {
-  "name": "Sudan Med Hub",
+  "name": "Sudan Med Hub — Medical MCQs",
   "short_name": "Med Hub",
-  "description": "Learn medicine one question at a time.",
-  "start_url": "./index.html",
+  "description": "Learn medicine one question at a time with interactive MCQs.",
+  "id": "/sudan-medical-education/",
+  "start_url": "/sudan-medical-education/index.html",
+  "scope": "/sudan-medical-education/",
   "display": "standalone",
-  "background_color": "#f7f9fc",
-  "theme_color": "#58cc02",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#58cc02",
+  "lang": "ar",
+  "dir": "auto",
+  "categories": ["education", "medical", "health"],
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
