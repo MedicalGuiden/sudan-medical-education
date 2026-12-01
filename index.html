@@ -13,6 +13,7 @@
   gtag('js', new Date());
   gtag('config', 'G-PQJ16K7E2K');
 </script>
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -53,5 +54,12 @@
 </div>
 
 <script src="app.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('SW Registered'))
+      .catch(err => console.log('SW Error', err));
+  }
+  </script>
 </body>
 </html>
