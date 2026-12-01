@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f9fc">
-<meta name="description" content="Sudan Med Hub - Medical learning, clinical knowledge and interactive medical MCQs.">
-<title>Sudan Med Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#58cc02">
+<meta name="description" content="Sudan Med Hub — Duolingo-style medical MCQs, clinical knowledge, and interactive learning.">
+<title>Sudan Med Hub — Learn Medicine</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<link rel="stylesheet" href="styles.css">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQJ16K7E2K"></script>
@@ -13,1269 +16,179 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-PQJ16K7E2K', {
-  send_page_view: true
-});
+gtag('config', 'G-PQJ16K7E2K', { send_page_view: true });
 </script>
-
-<style>
-:root{
-  --green:#58cc02;--green-dark:#46a302;--blue:#1cb0f6;--blue-dark:#0d94d4;
-  --red:#ff4b4b;--yellow:#ffc800;--ink:#263238;
-  --muted:#77838f;--bg:#f7f9fc;--card:#fff;
-  --line:#e5eaf0;--shadow:0 3px 0 #e3e8ee;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-button{font:inherit;cursor:pointer}
-button:disabled{cursor:not-allowed;opacity:.65}
-.app{max-width:850px;margin:auto;min-height:100vh;padding:18px 15px 100px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{width:45px;height:45px;border-radius:14px;background:#e9f9dc;display:grid;place-items:center;font-size:25px}
-.brand h1{font-size:20px;margin:0 0 4px;font-weight:900}
-.brand p{font-size:12px;color:var(--muted);margin:0}
-.sound-btn{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 12px;font-weight:bold;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0 20px}
-.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:13px 8px;text-align:center}
-.stat strong{display:block;font-size:20px;margin-bottom:4px}
-.stat span{font-size:11px;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
-.tab{border:1px solid var(--line);background:white;border-radius:13px;padding:13px 5px;font-weight:800;color:#687582;box-shadow:var(--shadow);font-size:13px}
-.tab.active{background:#eaf8df;border-color:#b9e69a;color:#398b00;box-shadow:0 3px 0 #b9e69a}
-.panel{display:none}.panel.active{display:block}
-.section-title{font-size:22px;font-weight:900;margin:12px 0 6px}
-.section-sub{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.6}
-.category-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.chip{border:1px solid var(--line);background:white;color:#52616e;padding:9px 13px;border-radius:30px;font-size:13px;font-weight:800}
-.chip.active{background:#e9f9dc;border-color:#9bdb6c;color:#398b00}
-
-.cat-block{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:14px 0;box-shadow:var(--shadow)}
-.cat-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
-.cat-head h3{margin:0;font-size:16px;font-weight:900}
-.cat-badge{background:#f0f4f8;color:#52616e;font-size:11px;font-weight:800;padding:4px 9px;border-radius:14px}
-
-.article-card,.lesson-card,.quiz-card,.progress-card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
-.cat-block .article-card,.cat-block .lesson-card{box-shadow:none;background:#fafbfd;margin:10px 0}
-.article-card{cursor:pointer;transition:.15s}.article-card:active{transform:translateY(2px)}
-.article-title{font-size:16px;font-weight:900;line-height:1.45;margin-bottom:8px}
-.article-meta{font-size:11px;color:var(--muted);margin:8px 0}
-.article-desc{font-size:13px;color:#63717d;line-height:1.6}
-.article-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.read-more-link{color:#1479ad;background:#f0f9ff;border:1px solid #bfe6ff;padding:6px 11px;border-radius:10px;font-size:12px;font-weight:800;text-decoration:none}
-
-.tag{display:inline-block;background:#eef6ff;color:#2879ae;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;margin:3px 4px 3px 0}
-.primary{background:var(--green);color:white;border:0;border-radius:13px;padding:14px 18px;font-weight:900;box-shadow:0 4px 0 var(--green-dark)}
-.primary:active{transform:translateY(3px);box-shadow:none}
-.secondary{background:white;color:#65727e;border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-weight:800}
-.secondary.active{border-color:#9bdb6c;background:#eaf8df;color:#398b00}
-.full{width:100%}
-.lesson-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lesson-info{flex:1}.lesson-info h3{font-size:15px;line-height:1.45;margin:0 0 7px}
-.lesson-info p{font-size:12px;color:var(--muted);margin:0}
-.lesson-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#eaf8df;font-size:23px}
-.empty{background:white;border:1px dashed #ccd5de;border-radius:15px;padding:25px;text-align:center;color:var(--muted);line-height:1.7}
-.loading{text-align:center;padding:30px;color:var(--muted)}
-.error{color:#c53b3b;background:#fff0f0;padding:13px;border-radius:12px;font-size:13px}
-
-.quiz-top{display:flex;align-items:center;gap:10px;margin:12px 0 18px}
-.progress-track{height:12px;background:#e5eaf0;border-radius:20px;flex:1;overflow:hidden}
-.progress-fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:.3s}
-.quiz-count{font-size:12px;color:var(--muted);font-weight:800;white-space:nowrap}
-.quiz-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.topic-label{display:inline-block;background:#eaf8df;color:#398b00;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:900}
-.session-pill{background:#fffbeb;border:1px solid #fde68a;color:#b45309;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:800}
-.question{font-size:20px;font-weight:900;line-height:1.55;margin:5px 0 20px}
-.option{display:flex;align-items:center;gap:12px;width:100%;background:white;border:2px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;text-align:left;color:var(--ink);font-size:14px;font-weight:700;line-height:1.5;transition:.15s}
-.option-letter{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#f0f3f6;display:grid;place-items:center;font-weight:900}
-.option.correct{border-color:var(--green);background:#efffe6;color:#347c00}
-.option.correct .option-letter{background:var(--green);color:white}
-.option.wrong{border-color:var(--red);background:#fff0f0;color:#c52d2d}
-.option.wrong .option-letter{background:var(--red);color:white}
-.option:disabled{opacity:1}
-.feedback{display:none;border-radius:15px;padding:16px;margin:18px 0;animation:pop .2s ease}
-.feedback.show{display:block}.feedback.good{background:#edffdf;border:1px solid #b7e99a}
-.feedback.bad{background:#fff0f0;border:1px solid #ffcaca}
-.feedback h3{margin:0 0 8px;font-size:19px}
-.feedback p{font-size:13px;line-height:1.7;margin:8px 0}
-.feedback .pearl{background:#fff;border-radius:10px;padding:11px;color:#52616e;font-size:13px;line-height:1.6}
-.feedback .pearl strong{color:#398b00}
-.next-wrap{margin:18px 0}
-.quiz-actions{display:flex;gap:9px;justify-content:space-between;margin:12px 0;flex-wrap:wrap}
-.quiz-actions button{flex:1;min-width:105px}
-.result{text-align:center;padding:25px 15px}
-.result-emoji{font-size:65px;margin:10px}
-.result h2{font-size:25px;margin:10px}
-.result p{color:var(--muted);line-height:1.6}
-.result-score{background:#f2f8ed;border-radius:15px;padding:15px;margin:18px 0;font-weight:800}
-.progress-card h3{margin:0 0 15px}
-.progress-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.progress-row:last-child{border:0}
-.notice{font-size:12px;color:var(--muted);line-height:1.6;margin:16px 0}
-footer{text-align:center;font-size:11px;color:#9aa4ad;margin:30px 0}
-@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:scale(1);opacity:1}}
-@media(max-width:600px){.tabs{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){
-  .app{padding:13px 12px 90px}
-  .brand h1{font-size:17px}
-  .question{font-size:18px}
-  .stat strong{font-size:18px}
-}
-</style>
 </head>
 
 <body>
-<div class="app">
 
-<header>
-  <div class="brand">
-    <div class="logo">🩺</div>
-    <div>
-      <h1>Sudan Med Hub</h1>
-      <p>Medical learning • Clinical knowledge</p>
-    </div>
+<!-- ============ ONBOARDING ============ -->
+<div id="onboarding" class="onboarding">
+  <div class="onboarding-card">
+    <div class="onboarding-logo">🩺</div>
+    <h1>Welcome to Sudan Med Hub</h1>
+    <p>Learn medicine one question at a time — Duolingo style.</p>
+    <ul class="onboarding-list">
+      <li>🎯 <b>MCQs</b> تفاعلية بتصميم احترافي</li>
+      <li>🔥 <b>Streaks</b> و <b>XP</b> لحفظ تقدمك</li>
+      <li>📚 <b>مكتبة طبية</b> كاملة داخل التطبيق</li>
+      <li>🎮 <b>قلوب، مستويات، وشارات</b></li>
+    </ul>
+    <button class="primary full" onclick="finishOnboarding()">Let's Start 🚀</button>
   </div>
-  <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 Sound ON</button>
-</header>
-
-<div class="stats">
-  <div class="stat"><strong id="xpStat">0</strong><span>⚡ Total XP</span></div>
-  <div class="stat"><strong id="streakStat">0</strong><span>🔥 Correct streak</span></div>
-  <div class="stat"><strong id="doneStat">0</strong><span>📚 Completed</span></div>
 </div>
 
-<nav class="tabs">
-  <button class="tab active" data-tab="learn" onclick="showTab('learn')">🎮 MCQs</button>
-  <button class="tab" data-tab="sections" onclick="showTab('sections')">🧩 Sections</button>
-  <button class="tab" data-tab="read" onclick="showTab('read')">📖 Read</button>
-  <button class="tab" data-tab="progress" onclick="showTab('progress')">🏆 Progress</button>
+<!-- ============ APP ============ -->
+<div class="app" id="appRoot">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🩺</div>
+      <div>
+        <h1>Sudan Med Hub</h1>
+        <p>Learn medicine • One question at a time</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Theme">🌙</button>
+      <button class="icon-btn" id="soundToggle" onclick="toggleSound()" title="Sound">🔊</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><strong id="xpStat">0</strong><span>⚡ XP</span></div>
+    <div class="stat"><strong id="streakStat">0</strong><span>🔥 Streak</span></div>
+    <div class="stat"><strong id="heartsStat">5</strong><span>❤️ Hearts</span></div>
+    <div class="stat"><strong id="doneStat">0</strong><span>📚 Done</span></div>
+  </div>
+
+  <!-- PANEL: LEARN -->
+  <section class="panel active" id="panel-learn">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">🎯 Daily Practice</span>
+        <h2>Let's learn! 🚀</h2>
+        <p>اختر التخصص، ابدأ الجلسة، واكسب XP.</p>
+      </div>
+      <div class="hero-avatar" id="heroAvatar">🧑‍⚕️</div>
+    </div>
+
+    <div id="mcqCategories" class="chips"></div>
+    <div id="mcqList" class="lesson-list">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+
+    <div id="quizArea" style="display:none">
+      <div class="quiz-header">
+        <button class="icon-btn" onclick="backToLessons()">←</button>
+        <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+        <div class="hearts-mini" id="quizHearts">❤️❤️❤️❤️❤️</div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-bar">
+          <span class="topic-label" id="questionTopic">Topic</span>
+          <span class="quiz-count" id="quizCount">1 / 10</span>
+        </div>
+        <div class="question" id="questionText"></div>
+        <div id="optionsArea"></div>
+        <div class="feedback" id="feedback">
+          <h3 id="feedbackTitle"></h3>
+          <p id="feedbackText"></p>
+          <div class="pearl" id="pearlText"></div>
+        </div>
+        <div class="next-wrap" id="nextWrap" style="display:none">
+          <button class="primary full" id="nextButton">Continue ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL: SECTIONS -->
+  <section class="panel" id="panel-sections">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">🧩 Fixed Sections</span>
+        <h2>الأقسام الثابتة</h2>
+        <p>تُعرض داخل التطبيق بدون فتح Blogger.</p>
+      </div>
+    </div>
+    <div id="sectionCategories" class="chips"></div>
+    <div id="sectionGroups"></div>
+    <div id="fixedArticleBox" style="display:none"></div>
+  </section>
+
+  <!-- PANEL: READ -->
+  <section class="panel" id="panel-read">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">📖 Library</span>
+        <h2>Medical Library</h2>
+        <p>كل المقالات والتصنيفات في مكان واحد.</p>
+      </div>
+    </div>
+    <div id="readCategories" class="chips"></div>
+    <div id="articlesList" class="lesson-list"></div>
+  </section>
+
+  <!-- PANEL: PROGRESS -->
+  <section class="panel" id="panel-progress">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">🏆 Achievements</span>
+        <h2>Your Progress</h2>
+        <p>كل سؤال يقرّبك خطوة.</p>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <h3>📊 Learning Stats</h3>
+      <div class="progress-row"><span>Total XP</span><strong id="xpValue">0</strong></div>
+      <div class="progress-row"><span>Questions Completed</span><strong id="doneValue">0</strong></div>
+      <div class="progress-row"><span>Correct Answers</span><strong id="correctValue">0</strong></div>
+      <div class="progress-row"><span>Accuracy</span><strong id="accuracyValue">0%</strong></div>
+      <div class="progress-row"><span>Current Streak</span><strong id="streakValue">0 🔥</strong></div>
+      <div class="progress-row"><span>Best Streak</span><strong id="bestStreakValue">0</strong></div>
+    </div>
+
+    <div class="progress-card">
+      <h3>🎖️ Level</h3>
+      <div id="levelText">Medical Learner</div>
+      <div class="progress-track" style="margin-top:12px">
+        <div class="progress-fill" id="levelProgress"></div>
+      </div>
+      <p class="notice" id="levelHint"></p>
+    </div>
+
+    <div class="progress-card">
+      <h3>📅 This Week</h3>
+      <div class="week-chart" id="weekChart"></div>
+    </div>
+
+    <div class="progress-card">
+      <h3>🏅 Badges</h3>
+      <div class="badges" id="badgesBox"></div>
+    </div>
+
+    <button class="secondary full" style="margin-top:14px" onclick="resetProgress()">🗑️ Reset Progress</button>
+    <p class="notice">يُحفظ تقدمك على هذا الجهاز فقط.</p>
+  </section>
+
+  <div style="height:100px"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="learn" onclick="showTab('learn')"><span>🎮</span><small>Learn</small></button>
+  <button class="nav-btn" data-tab="sections" onclick="showTab('sections')"><span>🧩</span><small>Sections</small></button>
+  <button class="nav-btn" data-tab="read" onclick="showTab('read')"><span>📖</span><small>Read</small></button>
+  <button class="nav-btn" data-tab="progress" onclick="showTab('progress')"><span>🏆</span><small>Progress</small></button>
 </nav>
 
-<section class="panel active" id="learn">
-  <div class="section-title">Let's learn! 🚀</div>
-  <p class="section-sub">Choose a subject, answer one question at a time, and earn XP.</p>
-  <div id="mcqCategories" class="category-list"></div>
-  <div id="mcqList"><div class="loading">Loading your MCQs... ⏳</div></div>
+<footer class="footer">Sudan Med Hub · Made with ❤️ for medical students</footer>
 
-  <div id="quizArea" style="display:none">
-    <div class="quiz-actions">
-      <button class="secondary" onclick="backToLessons()">← Back</button>
-      <button class="secondary" id="shuffleBtn" onclick="toggleShuffle()">🔀 Shuffle: OFF</button>
-      <button class="secondary" onclick="toggleSound()" id="quizSound">🔊 Sound</button>
-    </div>
-    <div class="quiz-top">
-      <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
-      <div class="quiz-count" id="quizCount">1/10</div>
-    </div>
-    <div class="quiz-card">
-      <div class="quiz-bar">
-        <div class="topic-label" id="questionTopic">Topic</div>
-        <div class="session-pill" id="sessionStreak">⚡ Streak: 0</div>
-      </div>
-      <div class="question" id="questionText"></div>
-      <div id="optionsArea"></div>
-      <div class="feedback" id="feedback">
-        <h3 id="feedbackTitle"></h3>
-        <p id="feedbackText"></p>
-        <div class="pearl" id="pearlText"></div>
-      </div>
-      <div class="next-wrap" id="nextWrap" style="display:none">
-        <button class="primary full" id="nextButton" onclick="nextQuestion()">Continue ➜</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="panel" id="sections">
-  <div class="section-title">Fixed Sections (Non-MCQs) 🧩</div>
-  <p class="section-sub">All sections and articles except MCQs stay fixed right here in Duolingo style without redirect.</p>
-  <div id="sectionCategories" class="category-list"></div>
-  <div id="sectionGroups"><div class="loading">Loading sections... ⏳</div></div>
-  <div id="fixedArticleBox" style="display:none"></div>
-</section>
-
-<section class="panel" id="read">
-  <div class="section-title">Medical Library 📖</div>
-  <p class="section-sub">Each Blogger category with its articles; click Read more to open on Blogger.</p>
-  <div id="readCategories" class="category-list"></div>
-  <div id="articlesList"><div class="loading">Loading articles... ⏳</div></div>
-</section>
-
-<section class="panel" id="progress">
-  <div class="section-title">Your achievements 🏆</div>
-  <p class="section-sub">Every question brings you one step forward.</p>
-  <div class="progress-card">
-    <h3>📊 Learning progress</h3>
-    <div class="progress-row"><span>Total XP</span><strong id="xpValue">0</strong></div>
-    <div class="progress-row"><span>Questions completed</span><strong id="doneValue">0</strong></div>
-    <div class="progress-row"><span>Correct answers</span><strong id="correctValue">0</strong></div>
-    <div class="progress-row"><span>Accuracy</span><strong id="accuracyValue">0%</strong></div>
-    <div class="progress-row"><span>Current streak</span><strong id="streakValue">0 🔥</strong></div>
-  </div>
-  <div class="progress-card">
-    <h3>🎖️ Your level</h3>
-    <div id="levelText">Medical Learner</div>
-    <div class="progress-track" style="margin-top:12px">
-      <div class="progress-fill" id="levelProgress"></div>
-    </div>
-    <p class="notice" id="levelHint"></p>
-  </div>
-  <p class="notice">Your progress is saved on this device. Clearing browser data may remove locally saved progress.</p>
-</section>
-
-<footer>Sudan Med Hub · Learn medicine one question at a time ❤️</footer>
-</div>
-
-<script>
-const BLOG_ID = "8386237347151322294";
-const BLOG_URL = "https://sudanmedic.blogspot.com";
-const FEED_URL = `https://www.blogger.com/feeds/${BLOG_ID}/posts/default`;
-const GA_MEASUREMENT_ID = "G-PQJ16K7E2K";
-
-const CATEGORY_ORDER = [
-  "Medicine","Surgery","Pediatrics","Psychiatry",
-  "Community","Research","general knowledge"
-];
-
-const STORAGE_KEY = "smh_learning_progress_v2";
-
-let allPosts = [];
-let readingPosts = [];
-let mcqPosts = [];
-let selectedReadCategory = "All";
-let selectedSectionCategory = "All";
-let selectedMcqCategory = "All";
-let activePost = null;
-let currentQuestions = [];
-let currentQuestionIndex = 0;
-let currentCorrect = 0;
-let sessionStreak = 0;
-let currentAnswered = false;
-let currentLessonTitle = "";
-let shuffleEnabled = false;
-let soundEnabled = true;
-let audioContext = null;
-let progress = loadProgress();
-
-function trackEvent(eventName, parameters = {}) {
-  if (typeof window.gtag !== "function") return;
-  window.gtag("event", eventName, {
-    app_name: "Sudan Med Hub",
-    ...parameters
-  });
-}
-
-function loadProgress(){
-  try{
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if(saved){
-      const parsed = JSON.parse(saved);
-      return {
-        xp:Number(parsed.xp)||0,
-        completed:Number(parsed.completed)||0,
-        correct:Number(parsed.correct)||0,
-        streak:Number(parsed.streak)||0,
-        bestStreak:Number(parsed.bestStreak)||0
-      };
-    }
-  }catch(e){}
-  return {xp:0,completed:0,correct:0,streak:0,bestStreak:0};
-}
-
-function saveProgress(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));}
-  catch(e){}
-  updateStats();
-}
-
-function updateStats(){
-  document.getElementById("xpStat").textContent=progress.xp;
-  document.getElementById("streakStat").textContent=progress.streak;
-  document.getElementById("doneStat").textContent=progress.completed;
-
-  document.getElementById("xpValue").textContent=progress.xp;
-  document.getElementById("doneValue").textContent=progress.completed;
-  document.getElementById("correctValue").textContent=progress.correct;
-
-  const accuracy=progress.completed
-    ?Math.round(progress.correct/progress.completed*100):0;
-
-  document.getElementById("accuracyValue").textContent=accuracy+"%";
-  document.getElementById("streakValue").textContent=progress.streak+" 🔥";
-
-  const level=Math.floor(progress.xp/500)+1;
-  const currentLevelXP=progress.xp%500;
-
-  document.getElementById("levelText").textContent=
-    levelName(level)+" · Level "+level;
-
-  document.getElementById("levelProgress").style.width=
-    (currentLevelXP/500*100)+"%";
-
-  document.getElementById("levelHint").textContent=
-    `${500-currentLevelXP} XP until your next level. Keep going!`;
-}
-
-function levelName(level){
-  if(level>=10)return "Clinical Expert";
-  if(level>=7)return "Medical Master";
-  if(level>=5)return "Advanced Learner";
-  if(level>=3)return "Rising Clinician";
-  return "Medical Learner";
-}
-
-function showTab(tab){
-  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  document.getElementById(tab).classList.add("active");
-  document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
-  if(tab==="sections")closeFixedArticle();
-  trackEvent("app_section_opened", { section_name: tab });
-  if(tab==="progress")updateStats();
-}
-
-function getAudio(){
-  try{
-    if(!audioContext){
-      const AudioCtx=window.AudioContext||window.webkitAudioContext;
-      if(!AudioCtx)return null;
-      audioContext=new AudioCtx();
-    }
-    if(audioContext.state==="suspended")audioContext.resume();
-    return audioContext;
-  }catch(e){return null;}
-}
-
-function playTone(frequency,duration,type="sine",volume=0.08,delay=0){
-  if(!soundEnabled)return;
-  const ctx=getAudio();
-  if(!ctx)return;
-  const oscillator=ctx.createOscillator();
-  const gain=ctx.createGain();
-  oscillator.type=type;
-  oscillator.frequency.setValueAtTime(frequency,ctx.currentTime+delay);
-  gain.gain.setValueAtTime(volume,ctx.currentTime+delay);
-  gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+delay+duration);
-  oscillator.connect(gain);
-  gain.connect(ctx.destination);
-  oscillator.start(ctx.currentTime+delay);
-  oscillator.stop(ctx.currentTime+delay+duration);
-}
-
-function playCorrectSound(){
-  playTone(523,0.16,"sine",0.08,0);
-  playTone(659,0.16,"sine",0.08,0.13);
-  playTone(784,0.28,"sine",0.09,0.26);
-}
-
-function playWrongSound(){
-  playTone(240,0.18,"triangle",0.07,0);
-  playTone(180,0.24,"triangle",0.06,0.15);
-}
-
-function playCompleteSound(){
-  playTone(523,0.16,"sine",0.08,0);
-  playTone(659,0.16,"sine",0.08,0.15);
-  playTone(784,0.16,"sine",0.08,0.30);
-  playTone(1046,0.35,"sine",0.09,0.45);
-}
-
-function toggleSound(){
-  soundEnabled=!soundEnabled;
-  const label=soundEnabled?"🔊 Sound ON":"🔇 Sound OFF";
-  document.getElementById("soundToggle").textContent=label;
-  const quizSound=document.getElementById("quizSound");
-  if(quizSound)quizSound.textContent=label;
-  if(soundEnabled)playTone(600,0.1);
-}
-
-function vibrate(pattern){
-  try{if(navigator.vibrate)navigator.vibrate(pattern);}catch(e){}
-}
-
-function loadBloggerFeed(){
-  return new Promise((resolve,reject)=>{
-    const callback="smhCallback_"+Date.now()+"_"+Math.floor(Math.random()*10000);
-    const script=document.createElement("script");
-    const timeout=setTimeout(()=>{
-      cleanup();
-      reject(new Error("Blogger feed request timed out"));
-    },20000);
-
-    function cleanup(){
-      clearTimeout(timeout);
-      try{delete window[callback];}
-      catch(e){window[callback]=undefined;}
-      script.remove();
-    }
-
-    window[callback]=data=>{
-      cleanup();
-      resolve(data);
-    };
-
-    script.onerror=()=>{
-      cleanup();
-      reject(new Error("Could not connect to Blogger"));
-    };
-
-    script.src=FEED_URL+"?alt=json-in-script&max-results=150&callback="+callback;
-    document.body.appendChild(script);
-  });
-}
-
-function getEntryText(entry){
-  return entry?.content?.$t||entry?.summary?.$t||"";
-}
-
-function getLabels(entry){
-  return (entry.category||[]).map(c=>c.term).filter(Boolean);
-}
-
-function getPostUrl(entry){
-  const links=entry.link||[];
-  const link=links.find(x=>x.rel==="alternate");
-  return link?link.href:BLOG_URL;
-}
-
-function stripHTML(html){
-  const div=document.createElement("div");
-  div.innerHTML=html||"";
-  div.querySelectorAll("script,style,noscript").forEach(x=>x.remove());
-  return (div.textContent||div.innerText||"").replace(/\s+/g," ").trim();
-}
-
-function cleanArticleHTML(html){
-  const div=document.createElement("div");
-  div.innerHTML=html||"";
-  div.querySelectorAll("script,style,iframe,object,embed").forEach(el=>el.remove());
-  div.querySelectorAll("*").forEach(el=>{
-    [...el.attributes].forEach(attr=>{
-      if(attr.name.toLowerCase().startsWith("on"))el.removeAttribute(attr.name);
-    });
-    if(el.tagName==="A"){
-      el.setAttribute("target","_blank");
-      el.setAttribute("rel","noopener");
-    }
-  });
-  return div.innerHTML;
-}
-
-function normalizePost(entry){
-  const content=getEntryText(entry);
-  const labels=getLabels(entry);
-  return {
-    title:entry.title?.$t||"Untitled article",
-    content:content,
-    labels:labels,
-    url:getPostUrl(entry),
-    date:entry.published?.$t||"",
-    excerpt:stripHTML(content).slice(0,210)
-  };
-}
-
-function findQuestionsArray(source){
-  const match=/\b(?:const|let|var)\s+questions\s*=\s*/.exec(source);
-  if(!match)return null;
-
-  let start=match.index+match[0].length;
-  while(/\s/.test(source[start]||""))start++;
-  if(source[start]!=="[")return null;
-
-  let depth=0,quote=null,escaped=false;
-
-  for(let i=start;i<source.length;i++){
-    const ch=source[i];
-
-    if(quote){
-      if(escaped){escaped=false;continue;}
-      if(ch==="\\"){escaped=true;continue;}
-      if(ch===quote)quote=null;
-      continue;
-    }
-
-    if(ch==="'"||ch==='"'||ch==="`"){quote=ch;continue;}
-    if(ch==="[")depth++;
-    if(ch==="]"){
-      depth--;
-      if(depth===0)return source.slice(start,i+1);
-    }
-  }
-  return null;
-}
-
-function parseJSValue(source){
-  let i=0;
-
-  function whitespace(){
-    while(i<source.length&&/\s/.test(source[i]))i++;
-  }
-
-  function parseString(){
-    const quote=source[i++];
-    let result="";
-    while(i<source.length){
-      let ch=source[i++];
-      if(ch===quote)return result;
-
-      if(ch==="\\"){
-        if(i>=source.length)break;
-        const next=source[i++];
-        const map={"n":"\n","r":"\r","t":"\t","b":"\b","f":"\f","v":"\v","0":"\0"};
-
-        if(next==="u"){
-          const hex=source.slice(i,i+4);
-          if(/^[0-9a-fA-F]{4}$/.test(hex)){
-            result+=String.fromCharCode(parseInt(hex,16));
-            i+=4;
-          }else result+="u";
-        }else if(next==="x"){
-          const hex=source.slice(i,i+2);
-          if(/^[0-9a-fA-F]{2}$/.test(hex)){
-            result+=String.fromCharCode(parseInt(hex,16));
-            i+=2;
-          }else result+="x";
-        }else{
-          result+=Object.prototype.hasOwnProperty.call(map,next)?map[next]:next;
-        }
-      }else result+=ch;
-    }
-    throw new Error("Unclosed string");
-  }
-
-  function parseIdentifier(){
-    const start=i;
-    while(i<source.length&&/[A-Za-z0-9_$]/.test(source[i]))i++;
-    return source.slice(start,i);
-  }
-
-  function parseValue(){
-    whitespace();
-    const ch=source[i];
-
-    if(ch==="'"||ch==='"')return parseString();
-
-    if(ch==="["){
-      i++;
-      const arr=[];
-      whitespace();
-      while(i<source.length&&source[i]!=="]"){
-        arr.push(parseValue());
-        whitespace();
-        if(source[i]===","){i++;whitespace();continue;}
-        if(source[i]!=="]")throw new Error("Invalid array");
-      }
-      i++;
-      return arr;
-    }
-
-    if(ch==="{"){
-      i++;
-      const obj={};
-      whitespace();
-      while(i<source.length&&source[i]!=="}"){
-        whitespace();
-        let key;
-        if(source[i]==="'"||source[i]==='"')key=parseString();
-        else key=parseIdentifier();
-
-        whitespace();
-        if(source[i]!==":")throw new Error("Invalid object key");
-        i++;
-        obj[key]=parseValue();
-        whitespace();
-        if(source[i]===","){i++;whitespace();continue;}
-        if(source[i]!=="}")throw new Error("Invalid object");
-      }
-      i++;
-      return obj;
-    }
-
-    if(source.slice(i,i+4)==="true"){i+=4;return true;}
-    if(source.slice(i,i+5)==="false"){i+=5;return false;}
-    if(source.slice(i,i+4)==="null"){i+=4;return null;}
-
-    const number=source.slice(i).match(/^-?\d+(?:\.\d+)?/);
-    if(number){i+=number[0].length;return Number(number[0]);}
-
-    throw new Error("Unsupported value at "+i);
-  }
-
-  const result=parseValue();
-  whitespace();
-  return result;
-}
-
-function extractQuestions(post){
-  try{
-    const arraySource=findQuestionsArray(post.content);
-    if(!arraySource)return [];
-    const parsed=parseJSValue(arraySource);
-    if(!Array.isArray(parsed))return [];
-
-    return parsed.map((q,index)=>{
-      const options=Array.isArray(q.o)?q.o:
-        Array.isArray(q.options)?q.options:[];
-
-      const answer=Number(q.a??q.answer??q.correctAnswer);
-
-      return {
-        topic:String(q.topic||q.category||"General"),
-        q:String(q.q||q.question||""),
-        o:options.map(x=>String(x)),
-        a:answer,
-        e:String(q.e||q.explanation||""),
-        p:String(q.p||q.pearl||q.clinicalPearl||""),
-        index:index
-      };
-    }).filter(q=>
-      q.q&&q.o.length>=2&&
-      Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length
-    );
-  }catch(error){
-    console.warn("Could not parse questions from:",post.title,error);
-    return [];
-  }
-}
-
-async function init(){
-  updateStats();
-  trackEvent("app_open");
-
-  try{
-    const data=await loadBloggerFeed();
-    const entries=data.feed?.entry||[];
-
-    allPosts=entries.map(normalizePost);
-
-    readingPosts=allPosts.filter(post=>
-      !post.labels.some(label=>label.toLowerCase()==="mcqs")
-    );
-
-    mcqPosts=allPosts
-      .filter(post=>post.labels.some(label=>label.toLowerCase()==="mcqs"))
-      .map(post=>({...post,questions:extractQuestions(post)}))
-      .filter(post=>post.questions.length>0);
-
-    renderReadingCategories();
-    renderArticles();
-    renderSectionCategories();
-    renderSectionGroups();
-    renderMcqCategories();
-    renderLessons();
-
-    const total=mcqPosts.reduce((sum,p)=>sum+p.questions.length,0);
-    trackEvent("content_loaded",{
-      article_count:readingPosts.length,
-      mcq_article_count:mcqPosts.length,
-      available_questions:total
-    });
-
-  }catch(error){
-    console.error("Blogger loading error:",error);
-    const err='<div class="error">Unable to connect to Blogger. Please refresh the page.</div>';
-    document.getElementById("articlesList").innerHTML=err;
-    document.getElementById("sectionGroups").innerHTML=err;
-    document.getElementById("mcqList").innerHTML=err;
-    trackEvent("content_load_error");
-  }
-}
-
-function availableCategories(posts){
-  const found=new Set();
-  posts.forEach(post=>post.labels.forEach(label=>{
-    if(label.toLowerCase()!=="mcqs")found.add(label);
-  }));
-
-  const ordered=CATEGORY_ORDER.filter(x=>found.has(x));
-  const extra=[...found].filter(x=>!CATEGORY_ORDER.includes(x));
-  return ordered.concat(extra);
-}
-
-function renderCategoryButtons(containerId,posts,selected,onSelect){
-  const container=document.getElementById(containerId);
-  const categories=availableCategories(posts);
-  container.innerHTML="";
-
-  const allButton=document.createElement("button");
-  allButton.className="chip"+(selected==="All"?" active":"");
-  allButton.textContent="All";
-  allButton.onclick=()=>onSelect("All");
-  container.appendChild(allButton);
-
-  categories.forEach(category=>{
-    const btn=document.createElement("button");
-    btn.className="chip"+(selected===category?" active":"");
-    btn.textContent=category;
-    btn.onclick=()=>onSelect(category);
-    container.appendChild(btn);
-  });
-}
-
-/* Reading tab: each category + its articles; Read more opens Blogger */
-function renderReadingCategories(){
-  renderCategoryButtons("readCategories",readingPosts,selectedReadCategory,category=>{
-    selectedReadCategory=category;
-    renderReadingCategories();
-    renderArticles();
-    trackEvent("category_select",{section_name:"read",category_name:category});
-  });
-}
-
-function renderArticles(){
-  const container=document.getElementById("articlesList");
-  container.innerHTML="";
-
-  const cats=availableCategories(readingPosts);
-  const hasUncat=readingPosts.some(p=>p.labels.length===0);
-  const allCats=hasUncat?cats.concat(["General"]):cats;
-  const targets=selectedReadCategory==="All"?allCats:[selectedReadCategory];
-
-  let any=false;
-  targets.forEach(cat=>{
-    const posts=readingPosts.filter(post=>
-      cat==="General"?post.labels.length===0:post.labels.includes(cat)
-    );
-    if(!posts.length)return;
-    any=true;
-
-    const block=document.createElement("div");
-    block.className="cat-block";
-    block.innerHTML=`<div class="cat-head"><h3>📂 ${escapeHTML(cat)}</h3><span class="cat-badge">${posts.length}</span></div>`;
-
-    posts.forEach(post=>{
-      const card=document.createElement("article");
-      card.className="article-card";
-
-      const title=document.createElement("div");
-      title.className="article-title";
-      title.textContent=post.title;
-
-      const meta=document.createElement("div");
-      meta.className="article-meta";
-      meta.textContent=formatDate(post.date);
-
-      const desc=document.createElement("div");
-      desc.className="article-desc";
-      desc.textContent=post.excerpt||"Open this article to read more.";
-
-      const foot=document.createElement("div");
-      foot.className="article-foot";
-
-      const tags=document.createElement("div");
-      post.labels.filter(x=>x.toLowerCase()!=="mcqs").forEach(label=>{
-        const tag=document.createElement("span");
-        tag.className="tag";
-        tag.textContent=label;
-        tags.appendChild(tag);
-      });
-
-      const readMore=document.createElement("a");
-      readMore.className="read-more-link";
-      readMore.href=post.url;
-      readMore.target="_blank";
-      readMore.rel="noopener";
-      readMore.textContent="Read more ↗";
-      readMore.onclick=e=>{
-        e.stopPropagation();
-        trackEvent("article_opened",{article_title:post.title,article_category:cat});
-      };
-
-      foot.append(tags,readMore);
-      card.append(title,meta,desc,foot);
-
-      card.onclick=()=>{
-        trackEvent("article_opened",{article_title:post.title,article_category:cat});
-        window.open(post.url,"_blank","noopener");
-      };
-
-      block.appendChild(card);
-    });
-
-    container.appendChild(block);
-  });
-
-  if(!any){
-    container.innerHTML='<div class="empty">📚 No articles found in this category yet.</div>';
-  }
-}
-
-/* Non-MCQ Sections tab: fixed in Duolingo style without redirect */
-function renderSectionCategories(){
-  renderCategoryButtons("sectionCategories",readingPosts,selectedSectionCategory,category=>{
-    selectedSectionCategory=category;
-    closeFixedArticle();
-    renderSectionCategories();
-    renderSectionGroups();
-  });
-}
-
-function renderSectionGroups(){
-  const container=document.getElementById("sectionGroups");
-  container.style.display="block";
-  container.innerHTML="";
-
-  const cats=availableCategories(readingPosts);
-  const hasUncat=readingPosts.some(p=>p.labels.length===0);
-  const allCats=hasUncat?cats.concat(["General"]):cats;
-  const targets=selectedSectionCategory==="All"?allCats:[selectedSectionCategory];
-
-  let any=false;
-  targets.forEach(cat=>{
-    const posts=readingPosts.filter(post=>
-      cat==="General"?post.labels.length===0:post.labels.includes(cat)
-    );
-    if(!posts.length)return;
-    any=true;
-
-    const block=document.createElement("div");
-    block.className="cat-block";
-    block.innerHTML=`<div class="cat-head"><h3>🩺 ${escapeHTML(cat)}</h3><span class="cat-badge">${posts.length}</span></div>`;
-
-    posts.forEach(post=>{
-      const card=document.createElement("div");
-      card.className="lesson-card";
-
-      const info=document.createElement("div");
-      info.className="lesson-info";
-      info.innerHTML=`<h3>${escapeHTML(post.title)}</h3><p>${escapeHTML(post.excerpt||"Fixed in app.")}</p>`;
-
-      const icon=document.createElement("div");
-      icon.className="lesson-icon";
-      icon.textContent="📘";
-
-      const btn=document.createElement("button");
-      btn.className="primary";
-      btn.textContent="Open";
-      btn.onclick=()=>openFixedArticle(post,cat);
-
-      card.append(info,icon,btn);
-      block.appendChild(card);
-    });
-
-    container.appendChild(block);
-  });
-
-  if(!any){
-    container.innerHTML='<div class="empty">🧩 No sections found in this category yet.</div>';
-  }
-}
-
-function openFixedArticle(post,cat){
-  document.getElementById("sectionGroups").style.display="none";
-  document.getElementById("sectionCategories").style.display="none";
-  const box=document.getElementById("fixedArticleBox");
-  box.style.display="block";
-  box.innerHTML=`
-    <div style="margin-bottom:12px">
-      <button class="secondary" onclick="closeFixedArticle()">← Back</button>
-    </div>
-    <div class="quiz-card">
-      <div class="topic-label">${escapeHTML(cat||"Section")}</div>
-      <h2 style="margin:10px 0 8px;font-size:21px">${escapeHTML(post.title)}</h2>
-      <div class="article-meta">${escapeHTML(formatDate(post.date))} · Fixed in App</div>
-      <div style="line-height:1.75;margin-top:14px">${cleanArticleHTML(post.content)||escapeHTML(post.excerpt)}</div>
-    </div>
-  `;
-}
-
-function closeFixedArticle(){
-  const box=document.getElementById("fixedArticleBox");
-  box.style.display="none";
-  box.innerHTML="";
-  document.getElementById("sectionCategories").style.display="flex";
-  document.getElementById("sectionGroups").style.display="block";
-}
-
-/* MCQ lessons */
-function renderMcqCategories(){
-  renderCategoryButtons("mcqCategories",mcqPosts,selectedMcqCategory,category=>{
-    selectedMcqCategory=category;
-    renderMcqCategories();
-    renderLessons();
-    trackEvent("category_select",{section_name:"mcqs",category_name:category});
-  });
-}
-
-function renderLessons(){
-  const container=document.getElementById("mcqList");
-  container.style.display="block";
-  document.getElementById("quizArea").style.display="none";
-  container.innerHTML="";
-
-  const posts=mcqPosts.filter(post=>
-    selectedMcqCategory==="All"||post.labels.includes(selectedMcqCategory)
-  );
-
-  if(!posts.length){
-    container.innerHTML='<div class="empty">🎯 No MCQ lessons found in this category yet.</div>';
-    return;
-  }
-
-  posts.forEach(post=>{
-    const card=document.createElement("div");
-    card.className="lesson-card";
-
-    const info=document.createElement("div");
-    info.className="lesson-info";
-
-    const title=document.createElement("h3");
-    title.textContent=post.title;
-
-    const detail=document.createElement("p");
-    const category=post.labels.filter(x=>x.toLowerCase()!=="mcqs").join(" • ");
-    detail.textContent=`${post.questions.length} questions`+(category?" • "+category:"");
-
-    info.append(title,detail);
-
-    const icon=document.createElement("div");
-    icon.className="lesson-icon";
-    icon.textContent="🎯";
-
-    const button=document.createElement("button");
-    button.className="primary";
-    button.textContent="Start";
-    button.onclick=()=>startLesson(post);
-
-    card.append(info,icon,button);
-    container.appendChild(card);
-  });
-}
-
-function shuffleList(arr){
-  const copy=arr.slice();
-  for(let i=copy.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]]=[copy[j],copy[i]];
-  }
-  return copy;
-}
-
-function toggleShuffle(){
-  shuffleEnabled=!shuffleEnabled;
-  const btn=document.getElementById("shuffleBtn");
-  btn.textContent=shuffleEnabled?"🔀 Shuffle: ON":"🔀 Shuffle: OFF";
-  btn.classList.toggle("active",shuffleEnabled);
-  if(activePost && document.getElementById("quizArea").style.display!=="none"){
-    startLesson(activePost);
-  }
-}
-
-/* Quiz */
-function startLesson(post){
-  activePost=post;
-  const rawList=shuffleEnabled?shuffleList(post.questions):post.questions;
-  currentQuestions=rawList.map(q=>{
-    if(!shuffleEnabled)return q;
-    const pairs=q.o.map((opt,idx)=>({opt,correct:idx===q.a}));
-    const mixed=shuffleList(pairs);
-    return {...q,o:mixed.map(x=>x.opt),a:mixed.findIndex(x=>x.correct)};
-  });
-  currentQuestionIndex=0;
-  currentCorrect=0;
-  sessionStreak=0;
-  currentLessonTitle=post.title;
-
-  trackEvent("lesson_started",{
-    lesson_title:post.title,
-    question_count:currentQuestions.length
-  });
-
-  document.getElementById("mcqList").style.display="none";
-  document.getElementById("quizArea").style.display="block";
-
-  restoreQuizCard();
-  showQuestion();
-  getAudio();
-}
-
-function backToLessons(){
-  document.getElementById("quizArea").style.display="none";
-  document.getElementById("mcqList").style.display="block";
-}
-
-function showQuestion(){
-  currentAnswered=false;
-
-  const q=currentQuestions[currentQuestionIndex];
-  const total=currentQuestions.length;
-
-  document.getElementById("quizProgress").style.width=
-    (currentQuestionIndex/total*100)+"%";
-
-  document.getElementById("quizCount").textContent=
-    `${currentQuestionIndex+1}/${total}`;
-
-  document.getElementById("questionTopic").textContent=q.topic;
-  document.getElementById("sessionStreak").textContent=`⚡ Streak: ${sessionStreak}`;
-  document.getElementById("questionText").textContent=q.q;
-
-  const optionsArea=document.getElementById("optionsArea");
-  optionsArea.innerHTML="";
-
-  document.getElementById("feedback").className="feedback";
-  document.getElementById("nextWrap").style.display="none";
-
-  const letters=["A","B","C","D","E","F"];
-
-  q.o.forEach((option,index)=>{
-    const button=document.createElement("button");
-    button.className="option";
-
-    const letter=document.createElement("span");
-    letter.className="option-letter";
-    letter.textContent=letters[index]||String(index+1);
-
-    const text=document.createElement("span");
-    text.textContent=option;
-
-    button.append(letter,text);
-    button.onclick=()=>chooseAnswer(index);
-    optionsArea.appendChild(button);
-  });
-}
-
-function chooseAnswer(selected){
-  if(currentAnswered)return;
-  currentAnswered=true;
-
-  const q=currentQuestions[currentQuestionIndex];
-  const buttons=[...document.querySelectorAll(".option")];
-  const isCorrect=selected===q.a;
-
-  trackEvent("question_answered",{
-    lesson_title:currentLessonTitle,
-    question_number:currentQuestionIndex+1,
-    is_correct:isCorrect,
-    topic:q.topic
-  });
-
-  buttons.forEach((button,index)=>{
-    button.disabled=true;
-    if(index===q.a)button.classList.add("correct");
-    if(index===selected&&!isCorrect)button.classList.add("wrong");
-  });
-
-  progress.completed++;
-
-  const feedback=document.getElementById("feedback");
-  const title=document.getElementById("feedbackTitle");
-  const explanation=document.getElementById("feedbackText");
-  const pearl=document.getElementById("pearlText");
-
-  feedback.className="feedback show "+(isCorrect?"good":"bad");
-
-  if(isCorrect){
-    currentCorrect++;
-    sessionStreak++;
-    progress.correct++;
-    progress.xp+=10;
-    progress.streak++;
-    progress.bestStreak=Math.max(progress.bestStreak,progress.streak);
-
-    title.textContent=randomItem([
-      "🎉 Excellent!","🥳 Amazing!","🔥 Brilliant!","💚 Correct!","🏆 Great job!"
-    ]);
-
-    explanation.textContent=
-      "That's the correct answer! You earned 10 XP. Keep your streak alive!";
-
-    playCorrectSound();
-    vibrate([40,40,70]);
-    createEmojiBurst("🎉");
-  }else{
-    sessionStreak=0;
-    progress.streak=0;
-
-    title.textContent=randomItem([
-      "😅 Not quite!","💪 Keep trying!","🤓 Good attempt!","❤️ Learn and grow!"
-    ]);
-
-    explanation.textContent=
-      "The correct answer is: "+q.o[q.a]+". Review the explanation below.";
-
-    playWrongSound();
-    vibrate([100]);
-    createEmojiBurst("💪");
-  }
-
-  document.getElementById("sessionStreak").textContent=`⚡ Streak: ${sessionStreak}`;
-  pearl.innerHTML="";
-
-  const explanationTitle=document.createElement("strong");
-  explanationTitle.textContent="Explanation: ";
-
-  const explanationContent=document.createElement("span");
-  explanationContent.textContent=q.e||"Review this question and its correct answer.";
-
-  pearl.append(explanationTitle,explanationContent);
-
-  if(q.p){
-    const pearlBox=document.createElement("p");
-    pearlBox.style.margin="10px 0 0";
-
-    const label=document.createElement("strong");
-    label.textContent="💡 Clinical Pearl: ";
-
-    pearlBox.append(label,document.createTextNode(q.p));
-    pearl.appendChild(pearlBox);
-  }
-
-  document.getElementById("nextButton").textContent=
-    currentQuestionIndex===currentQuestions.length-1
-      ?"See Results 🏆":"Continue ➜";
-
-  document.getElementById("nextWrap").style.display="block";
-  saveProgress();
-}
-
-function nextQuestion(){
-  if(!currentAnswered)return;
-
-  if(currentQuestionIndex<currentQuestions.length-1){
-    currentQuestionIndex++;
-    showQuestion();
-  }else{
-    showResults();
-  }
-}
-
-function showResults(){
-  document.getElementById("quizProgress").style.width="100%";
-  document.getElementById("quizCount").textContent=
-    currentQuestions.length+"/"+currentQuestions.length;
-
-  const percentage=Math.round(currentCorrect/currentQuestions.length*100);
-
-  trackEvent("lesson_complete",{
-    lesson_title:currentLessonTitle,
-    total_questions:currentQuestions.length,
-    correct_answers:currentCorrect,
-    score_percentage:percentage
-  });
-
-  let emoji="💪",message="Keep practicing. Every attempt makes you better!";
-
-  if(percentage>=90){
-    emoji="🏆";
-    message="Outstanding performance! You are doing great!";
-  }else if(percentage>=70){
-    emoji="🥳";
-    message="Great work! Your clinical knowledge is growing!";
-  }else if(percentage>=50){
-    emoji="😊";
-    message="Good effort! Review the explanations and try again.";
-  }
-
-  playCompleteSound();
-
-  const card=document.querySelector("#quizArea .quiz-card");
-  card.innerHTML=`
-    <div class="result">
-      <div class="result-emoji">${emoji}</div>
-      <h2>Lesson completed!</h2>
-      <p>${escapeHTML(currentLessonTitle)}</p>
-      <div class="result-score">
-        <div style="font-size:25px">${currentCorrect}/${currentQuestions.length}</div>
-        <div>${percentage}% correct</div>
-        <div style="margin-top:8px;color:#398b00">⚡ +${currentCorrect*10} XP earned</div>
-      </div>
-      <p>${message}</p>
-      <button class="primary full" onclick="restartLesson()">🔄 Try Again</button>
-      <button class="secondary full" style="margin-top:12px" onclick="finishLesson()">Choose Another Lesson</button>
-    </div>
-  `;
-}
-
-function restoreQuizCard(){
-  const card=document.querySelector("#quizArea .quiz-card");
-  card.innerHTML=`
-    <div class="quiz-bar">
-      <div class="topic-label" id="questionTopic">Topic</div>
-      <div class="session-pill" id="sessionStreak">⚡ Streak: 0</div>
-    </div>
-    <div class="question" id="questionText"></div>
-    <div id="optionsArea"></div>
-    <div class="feedback" id="feedback">
-      <h3 id="feedbackTitle"></h3>
-      <p id="feedbackText"></p>
-      <div class="pearl" id="pearlText"></div>
-    </div>
-    <div class="next-wrap" id="nextWrap" style="display:none">
-      <button class="primary full" id="nextButton" onclick="nextQuestion()">Continue ➜</button>
-    </div>
-  `;
-}
-
-function restartLesson(){
-  if(activePost){
-    restoreQuizCard();
-    startLesson(activePost);
-  }
-}
-
-function finishLesson(){
-  restoreQuizCard();
-  backToLessons();
-}
-
-document.addEventListener("keydown",e=>{
-  if(document.getElementById("quizArea")?.style.display==="none")return;
-  const k=e.key.toUpperCase();
-  const map={A:0,B:1,C:2,D:3,E:4,F:5};
-  if(!currentAnswered && Object.prototype.hasOwnProperty.call(map,k)){
-    const btns=[...document.querySelectorAll(".option")];
-    if(btns[map[k]])btns[map[k]].click();
-  }else if(currentAnswered && e.key==="Enter"){
-    document.getElementById("nextButton")?.click();
-  }
-});
-
-function randomItem(items){
-  return items[Math.floor(Math.random()*items.length)];
-}
-
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#039;"
-  }[char]));
-}
-
-function formatDate(date){
-  if(!date)return "Sudan Med Hub";
-  const d=new Date(date);
-  if(Number.isNaN(d.getTime()))return "Sudan Med Hub";
-  return d.toLocaleDateString(undefined,{
-    year:"numeric",month:"short",day:"numeric"
-  });
-}
-
-function createEmojiBurst(emoji){
-  const symbols=[emoji,"✨","⭐","💚"];
-
-  for(let i=0;i<7;i++){
-    const item=document.createElement("div");
-    item.textContent=randomItem(symbols);
-    item.style.position="fixed";
-    item.style.left=(15+Math.random()*70)+"%";
-    item.style.top=(35+Math.random()*35)+"%";
-    item.style.fontSize=(20+Math.random()*15)+"px";
-    item.style.pointerEvents="none";
-    item.style.zIndex="9999";
-    item.style.transition="all 1s ease";
-    document.body.appendChild(item);
-
-    requestAnimationFrame(()=>{
-      item.style.transform=`translateY(-${70+Math.random()*100}px) rotate(${Math.random()*80-40}deg)`;
-      item.style.opacity="0";
-    });
-
-    setTimeout(()=>item.remove(),1100);
-  }
-}
-
-init();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
