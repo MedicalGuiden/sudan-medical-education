@@ -13,58 +13,64 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: var(--font-main); background: var(--bg-light); color: var(--text-dark); }
 
-/* ====== الشاشات ====== */
 .screen { display: none; min-height: 100vh; }
 .screen.active { display: block; }
 
-/* ====== الشاشة الرئيسية (نمط الصورة 2) ====== */
+/* ====== الصفحة الرئيسية ====== */
 .top-bar {
-  display: flex; flex-direction: column; align-items: center;
-  padding: 20px; background: #fff; border-bottom: 1px solid #eee;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 25px 20px; background: #ffffff;
 }
-.brain-logo { font-size: 50px; margin-bottom: 10px; }
-.top-bar h1 { font-size: 18px; letter-spacing: 2px; color: #4a4a4a; font-weight: 800; }
+.top-bar.with-back { flex-direction: row; justify-content: flex-start; position: relative; border-bottom: 1px solid #eee; }
+.top-bar.with-back h1 { flex: 1; text-align: center; margin-right: 30px; }
 
-.categories-list {
-  padding: 15px; display: flex; flex-direction: column; gap: 15px;
-}
+.brain-logo { font-size: 55px; margin-bottom: 10px; }
+.top-bar h1 { font-size: 18px; letter-spacing: 2px; color: #4a4a4a; font-weight: 800; }
+.back-btn { position: absolute; left: 20px; background: none; border: none; font-size: 24px; color: #333; cursor: pointer; }
+
+.categories-list { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
 .category-card {
-  background: #f0f0f0; border-radius: 8px; padding: 20px;
+  background: #f0f4f8; border-radius: 10px; padding: 20px 25px;
   display: flex; justify-content: space-between; align-items: center;
-  cursor: pointer; transition: transform 0.1s;
+  cursor: pointer; transition: transform 0.1s; border: 1px solid #e1e8ed;
 }
-.category-card:active { transform: scale(0.98); }
-.category-card h3 { font-size: 16px; font-weight: 800; color: #333; margin: 0; }
-.category-card .icon { font-size: 40px; }
+.category-card:active { transform: scale(0.98); background: #e6edf3; }
+.category-card h3 { font-size: 18px; font-weight: 800; color: #2b2b2b; letter-spacing: 1px; }
+.category-card .icon { font-size: 45px; }
 
 /* ====== شاشة المقالات ====== */
-.back-btn { position: absolute; left: 20px; top: 25px; background: none; border: none; font-size: 24px; cursor: pointer; }
-.articles-list { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+.articles-list { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .article-card {
-  background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 15px;
-  cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  background: #fff; border: 1px solid #e1e8ed; border-radius: 10px; padding: 18px;
+  cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.03); display: flex; justify-content: space-between; align-items: center;
 }
-.article-card h4 { font-size: 15px; margin-bottom: 5px; color: #333; }
-.article-card p { font-size: 12px; color: #777; }
+.article-card h4 { font-size: 15px; color: #333; line-height: 1.4; font-weight: 700; }
+.article-card span { font-size: 20px; color: #ccc; }
 
-/* ====== شاشة اللعب (نمط الصورة 1 - الداكن) ====== */
+/* ====== شاشة اللعب (Dark Mode) ====== */
 .dark-theme { background: var(--bg-dark); color: var(--text-light); }
-.quiz-header { padding: 20px; display: flex; align-items: center; gap: 15px; margin-top: 20px; }
-.progress-bar-container { flex: 1; height: 12px; background: #37464f; border-radius: 10px; overflow: hidden; }
+.quiz-header { padding: 25px 20px 10px; display: flex; align-items: center; gap: 15px; }
+.progress-bar-container { flex: 1; height: 14px; background: #37464f; border-radius: 10px; overflow: hidden; }
 .progress-bar-fill { width: 0%; height: 100%; background: var(--green); border-radius: 10px; transition: width 0.3s ease; }
 .close-btn { background: none; border: none; color: #666; font-size: 24px; font-weight: bold; cursor: pointer; }
 
 .quiz-content { padding: 20px; }
-.quiz-question { font-size: 22px; font-weight: bold; margin-bottom: 30px; line-height: 1.5; text-align: right; direction: rtl; }
+.quiz-counter { color: var(--text-muted); font-size: 14px; margin-bottom: 15px; font-weight: bold; }
+.quiz-question { font-size: 22px; font-weight: bold; margin-bottom: 30px; line-height: 1.6; }
 
 .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 .option-btn {
-  background: #1e2e36; border: 2px solid var(--border-dark); border-radius: 12px;
-  padding: 20px; color: var(--text-light); font-size: 18px; text-align: center;
-  cursor: pointer; transition: all 0.2s;
+  background: #1e2e36; border: 2px solid var(--border-dark); border-radius: 14px;
+  padding: 25px 15px; color: var(--text-light); font-size: 16px; text-align: center;
+  cursor: pointer; transition: all 0.2s; font-weight: bold; word-wrap: break-word;
 }
 .option-btn:active { background: #2a3f4a; }
 .option-btn.correct { background: #223d16; border-color: var(--green); color: var(--green); }
 .option-btn.wrong { background: #3d1616; border-color: #ff4b4b; color: #ff4b4b; }
 
 .loading-text { text-align: center; padding: 40px; color: #888; }
+
+/* ====== التوافق مع الشاشات الصغيرة ====== */
+@media (max-width: 400px) {
+  .quiz-options { grid-template-columns: 1fr; }
+}
