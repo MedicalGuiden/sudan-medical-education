@@ -4,110 +4,243 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Sudan Med Hub - Medical MCQs">
 <title>Sudan Med Hub</title>
-
-<!-- ربط ملفات التصميم والتطبيق -->
-<link rel="stylesheet" href="styles.css">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* ====== إعدادات عامة ====== */
+:root {
+  --green: #58cc02; --bg-light: #f7f9fc; --text-dark: #2b2b2b;
+  --bg-dark: #131f24; --border-dark: #37464f; --text-light: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg-light); color: var(--text-dark); }
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
 
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQJ16K7E2K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQJ16K7E2K');
-</script>
+/* ====== الصفحة الرئيسية ====== */
+.top-bar { display: flex; flex-direction: column; align-items: center; padding: 25px 20px; background: #fff; }
+.top-bar.with-back { flex-direction: row; justify-content: flex-start; position: relative; border-bottom: 1px solid #eee; }
+.top-bar.with-back h1 { flex: 1; text-align: center; margin-right: 30px; }
+.brain-logo { font-size: 55px; margin-bottom: 10px; }
+.top-bar h1 { font-size: 18px; letter-spacing: 2px; color: #4a4a4a; font-weight: 800; }
+.back-btn { position: absolute; left: 20px; background: none; border: none; font-size: 24px; color: #333; cursor: pointer; }
+.categories-list { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+.category-card { background: #f0f4f8; border-radius: 10px; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border: 1px solid #e1e8ed; }
+.category-card:active { transform: scale(0.98); background: #e6edf3; }
+.category-card h3 { font-size: 18px; font-weight: 800; color: #2b2b2b; letter-spacing: 1px; }
+.category-card .icon { font-size: 45px; }
+
+/* ====== شاشة المقالات ====== */
+.articles-list { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.article-card { background: #fff; border: 1px solid #e1e8ed; border-radius: 10px; padding: 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.article-card h4 { font-size: 15px; color: #333; line-height: 1.4; font-weight: 700; }
+.article-card span { font-size: 20px; color: #ccc; }
+
+/* ====== شاشة اللعب ====== */
+.dark-theme { background: var(--bg-dark); color: var(--text-light); }
+.quiz-header { padding: 25px 20px 10px; display: flex; align-items: center; gap: 15px; }
+.progress-bar-container { flex: 1; height: 14px; background: #37464f; border-radius: 10px; overflow: hidden; }
+.progress-bar-fill { width: 0%; height: 100%; background: var(--green); transition: width 0.3s ease; }
+.close-btn { background: none; border: none; color: #666; font-size: 24px; cursor: pointer; }
+.quiz-content { padding: 20px; }
+.quiz-counter { color: #8b9ca8; font-size: 14px; margin-bottom: 15px; font-weight: bold; }
+.quiz-question { font-size: 22px; font-weight: bold; margin-bottom: 30px; line-height: 1.6; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.option-btn { background: #1e2e36; border: 2px solid var(--border-dark); border-radius: 14px; padding: 25px 15px; color: var(--text-light); font-size: 16px; text-align: center; cursor: pointer; font-weight: bold; word-wrap: break-word; }
+.option-btn:active { background: #2a3f4a; }
+.option-btn.correct { background: #223d16; border-color: var(--green); color: var(--green); }
+.option-btn.wrong { background: #3d1616; border-color: #ff4b4b; color: #ff4b4b; }
+.loading-text { text-align: center; padding: 40px; color: #888; }
+@media (max-width: 400px) { .quiz-options { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
-<!-- ================= الصفحة الرئيسية ================= -->
 <div id="homeScreen" class="screen active">
-  <header class="top-bar">
-    <div class="brain-logo">🧠</div>
-    <h1>HOME</h1>
-  </header>
-  <div class="categories-list" id="homeCategories">
-    <div class="loading-text">جاري تحميل التصنيفات...</div>
-  </div>
+  <header class="top-bar"><div class="brain-logo">🧠</div><h1>HOME</h1></header>
+  <div class="categories-list" id="homeCategories"><div class="loading-text">جاري التحميل...</div></div>
 </div>
 
-<!-- ================= شاشة مقالات التصنيف ================= -->
 <div id="articlesScreen" class="screen">
   <header class="top-bar with-back">
-    <button class="back-btn" onclick="goHome()">←</button>
-    <h1 id="categoryTitle">MCQs</h1>
+    <button class="back-btn" onclick="goHome()">←</button><h1 id="categoryTitle">MCQs</h1>
   </header>
   <div class="articles-list" id="articlesList"></div>
 </div>
 
-<!-- ================= شاشة اللعب ================= -->
 <div id="quizScreen" class="screen dark-theme">
   <header class="quiz-header">
-    <div class="progress-bar-container">
-      <div class="progress-bar-fill" id="quizProgress"></div>
-    </div>
+    <div class="progress-bar-container"><div class="progress-bar-fill" id="quizProgress"></div></div>
     <button class="close-btn" onclick="exitQuiz()">✖</button>
   </header>
-
   <div class="quiz-content">
     <div class="quiz-counter" id="quizCounter">1 / 30</div>
-    <h2 class="quiz-question" id="questionText">جاري تحميل السؤال...</h2>
+    <h2 class="quiz-question" id="questionText">جاري التحميل...</h2>
     <div class="quiz-options" id="optionsContainer"></div>
   </div>
 </div>
 
-<!-- سكريبت التطبيق (يجب أن يكون app.js موجود في نفس المجلد) -->
-<script src="app.js"></script>
-
-<!-- سكريبت الـ Manifest والـ Service Worker المدمج (لا يحتاج ملفات خارجية) -->
 <script>
-// 1. إنشاء Manifest برمجياً
-const manifest = {
-    "name": "Sudan Med Hub",
-    "short_name": "Med Hub",
-    "description": "Learn medicine one question at a time.",
-    "start_url": "/sudan-medical-education/index.html",
-    "display": "standalone",
-    "background_color": "#f7f9fc",
-    "theme_color": "#58cc02",
-    "orientation": "portrait",
-    "icons": [
-        {
-            "src": "/sudan-medical-education/icon-192.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "any maskable"
-        },
-        {
-            "src": "/sudan-medical-education/icon-512.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "any maskable"
+const BLOG_ID = "8386237347151322294";
+const FEED_URL = `https://www.blogger.com/feeds/${BLOG_ID}/posts/default?alt=json-in-script&max-results=150`;
+
+let allPosts = [], currentQuestions = [], currentQIndex = 0;
+
+// تحميل التصنيفات
+function fetchPosts() {
+    const script = document.createElement('script');
+    const callback = 'cb' + Date.now();
+    window[callback] = function(data) {
+        allPosts = data.feed.entry || [];
+        let cats = new Set();
+        allPosts.forEach(p => { if(p.category) p.category.forEach(c => cats.add(c.term)); });
+        
+        const icons = { "MCQs": "❓", "Surgery": "🪡", "Pediatrics": "👶", "Medicine": "💊", "Psychiatry": "🧠", "Community": "🌍", "Research": "🔬", "general knowledge": "📚" };
+        document.getElementById('homeCategories').innerHTML = "";
+        cats.forEach(cat => {
+            let div = document.createElement('div');
+            div.className = 'category-card';
+            div.onclick = () => openCategory(cat);
+            div.innerHTML = `<h3>${cat.toUpperCase()}</h3><div class="icon">${icons[cat] || "📁"}</div>`;
+            document.getElementById('homeCategories').appendChild(div);
+        });
+        script.remove();
+    };
+    script.src = `${FEED_URL}&callback=${callback}`;
+    document.body.appendChild(script);
+}
+
+function openCategory(cat) {
+    document.getElementById('categoryTitle').innerText = cat;
+    let filtered = allPosts.filter(p => p.category && p.category.some(c => c.term === cat));
+    document.getElementById('articlesList').innerHTML = "";
+    
+    filtered.forEach(post => {
+        let div = document.createElement('div');
+        div.className = 'article-card';
+        let link = post.link.find(l => l.rel === 'alternate').href;
+        div.innerHTML = `<h4>${post.title.$t}</h4><span>➜</span>`;
+        div.onclick = () => cat === "MCQs" ? startQuiz(post) : window.open(link, '_blank');
+        document.getElementById('articlesList').appendChild(div);
+    });
+    switchScreen('articlesScreen');
+}
+
+// ====== محرك قراءة الأسئلة (النص الكامل) ======
+function startQuiz(post) {
+    let html = post.content.$t;
+    let doc = new DOMParser().parseFromString(html, "text/html");
+    
+    // تحويل النص إلى أسطر
+    let text = doc.body.innerHTML.replace(/<br\s*[\/]?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<\/h[1-6]>/gi, '\n');
+    text = new DOMParser().parseFromString(text, "text/html").body.innerText;
+
+    currentQuestions = [];
+    
+    // تقسيم النص بناءً على كلمة Question
+    let blocks = text.split(/(?:Question\s*\d+|سؤال\s*\d+)\s*/i);
+    blocks.shift(); // حذف المقدمة
+
+    blocks.forEach(block => {
+        let lines = block.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+        let qText = "", opts = [], correctIdx = 0, parsingOptions = false, parsingAnswer = false, correctText = "";
+
+        for (let line of lines) {
+            // هل هو سطر إجابة؟
+            if (line.match(/(Correct answer|Answer|الإجابة الصحيحة|الجواب)\s*[:\-]/i)) {
+                parsingAnswer = true; parsingOptions = false;
+                let match = line.match(/([A-D])[\.\s]/i);
+                if (match) correctIdx = match[1].toUpperCase().charCodeAt(0) - 65;
+                else correctText = line.replace(/(Correct answer|Answer|الإجابة الصحيحة|الجواب)\s*[:\-]/i, '').trim();
+                continue;
+            }
+            // هل هو سطر خيارات؟
+            if (line.match(/^[A-D][\.\)\-]\s+/i)) {
+                parsingOptions = true;
+                line.split(/(?=\b[A-D][\.\)\-]\s+)/i).forEach(opt => {
+                    let clean = opt.replace(/^[A-D][\.\)\-]\s*/i, '').trim();
+                    if(clean) opts.push(clean);
+                });
+                continue;
+            }
+            // نص السؤال
+            if (!parsingOptions && !parsingAnswer && !line.match(/^Show Answer/i)) {
+                qText += line + " ";
+            }
         }
-    ]
+
+        if (correctText && opts.length) {
+            let found = opts.findIndex(o => o.toLowerCase().includes(correctText.toLowerCase().substring(0,5)));
+            if (found !== -1) correctIdx = found;
+        }
+
+        if (qText.trim().length > 5 && opts.length >= 2) {
+            currentQuestions.push({ question: qText.trim(), options: opts, correct: correctIdx });
+        }
+    });
+
+    if (currentQuestions.length === 0) {
+        alert("لم نتمكن من قراءة الأسئلة."); return;
+    }
+    currentQIndex = 0;
+    switchScreen('quizScreen');
+    loadQuestion();
+}
+
+function loadQuestion() {
+    if (currentQIndex >= currentQuestions.length) {
+        alert("أحسنت! انتهت الأسئلة."); exitQuiz(); return;
+    }
+    let q = currentQuestions[currentQIndex];
+    document.getElementById('quizProgress').style.width = `${(currentQIndex / currentQuestions.length) * 100}%`;
+    document.getElementById('quizCounter').innerText = `${currentQIndex + 1} / ${currentQuestions.length}`;
+    document.getElementById('questionText').innerText = q.question;
+    
+    let optContainer = document.getElementById('optionsContainer');
+    optContainer.innerHTML = "";
+    q.options.forEach((opt, i) => {
+        let btn = document.createElement('button');
+        btn.className = 'option-btn'; btn.innerText = opt;
+        btn.onclick = () => checkAnswer(i, btn);
+        optContainer.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected, btn) {
+    let q = currentQuestions[currentQIndex];
+    let allBtns = document.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.style.pointerEvents = 'none');
+    if (selected === q.correct) btn.classList.add('correct');
+    else { btn.classList.add('wrong'); if(allBtns[q.correct]) allBtns[q.correct].classList.add('correct'); }
+    setTimeout(() => { currentQIndex++; loadQuestion(); }, 1500);
+}
+
+function switchScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+}
+function goHome() { switchScreen('homeScreen'); }
+function exitQuiz() { switchScreen('articlesScreen'); }
+
+fetchPosts();
+
+// تفعيل التثبيت PWA
+const manifest = {
+  "name": "Sudan Med Hub", "short_name": "Med Hub", "start_url": "./index.html",
+  "display": "standalone", "background_color": "#ffffff", "theme_color": "#58cc02",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
 };
+const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+document.head.insertAdjacentHTML('beforeend', `<link rel="manifest" href="${URL.createObjectURL(blob)}">`);
 
-const stringManifest = JSON.stringify(manifest);
-const blob = new Blob([stringManifest], {type: 'application/json'});
-const manifestURL = URL.createObjectURL(blob);
-document.querySelector('head').insertAdjacentHTML('beforeend', `<link rel="manifest" href="${manifestURL}">`);
-
-// 2. تسجيل Service Worker لتفعيل التثبيت
 if ('serviceWorker' in navigator) {
-    // سكريبت بسيط جداً لتفعيل التثبيت
-    const swCode = `
-        self.addEventListener('install', (e) => self.skipWaiting());
-        self.addEventListener('activate', (e) => self.clients.claim());
-        self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request)));
-    `;
-    const blobSW = new Blob([swCode], {type: 'application/javascript'});
-    const swURL = URL.createObjectURL(blobSW);
-    navigator.serviceWorker.register(swURL)
-        .then(() => console.log('✅ SW Registered Successfully'))
-        .catch(err => console.error('SW Error:', err));
+  const sw = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>e.respondWith(fetch(e.request)))`;
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], {type:'application/javascript'})));
 }
 </script>
 </body>
